@@ -1,10 +1,31 @@
+#include <dlfcn.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
+static int show_launch_error(const char *message) {
+    void *gtk = dlopen("libgtk-3.so.0", RTLD_LAZY | RTLD_LOCAL);
+    if (gtk == NULL) return 1;
+
+    int (*init_check)(int *, char ***) = dlsym(gtk, "gtk_init_check");
+    void *(*message_dialog)(void *, int, int, int, const char *, ...) = dlsym(gtk, "gtk_message_dialog_new");
+    void (*set_title)(void *, const char *) = dlsym(gtk, "gtk_window_set_title");
+    int (*run_dialog)(void *) = dlsym(gtk, "gtk_dialog_run");
+    if (!init_check || !message_dialog || !set_title || !run_dialog || !init_check(NULL, NULL)) return 1;
+
+    enum { modal = 1, error = 3, close_button = 2 };
+    void *dialog = message_dialog(NULL, modal, error, close_button, "%s", message);
+    if (dialog == NULL) return 1;
+    set_title(dialog, "claimspan");
+    run_dialog(dialog);
+    return 0;
+}
+
 int main(int argc, char **argv) {
+    if (argc == 3 && strcmp(argv[1], "--show-launch-error") == 0) return show_launch_error(argv[2]);
+
     char executable[PATH_MAX];
     ssize_t length = readlink("/proc/self/exe", executable, sizeof(executable) - 1);
     if (length < 0 || (size_t)length == sizeof(executable) - 1) {
