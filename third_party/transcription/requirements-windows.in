@@ -1,0 +1,10 @@
+# Direct production dependencies for the app-managed Windows CPython 3.12 x64 runtime.
+# Resolve independently from Linux and require binary wheels with hashes.
+faster-whisper==1.2.1
+ctranslate2==4.8.4
+av==14.0.0
+onnxruntime==1.22.1
+numpy==2.1.3
+tokenizers==0.23.3
+huggingface-hub==0.36.0
+tqdm==4.67.1

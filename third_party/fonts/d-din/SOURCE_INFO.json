@@ -1,0 +1,19 @@
+{
+  "name": "D-DIN",
+  "version": "1.0",
+  "source": "https://github.com/amcchord/datto-d-din",
+  "commit": "e199c8441e758d6e492cd01ef52c3c67ba4bae26",
+  "license": "OFL-1.1",
+  "distributed": [
+    {
+      "path": "src/assets/fonts/D-DIN.woff2",
+      "sha256": "41b210fad6e9eaa120e032bb945a2e4cf30dece4de3657ec0dc42732ba472740"
+    },
+    {
+      "path": "src/assets/fonts/D-DIN-Bold.woff2",
+      "sha256": "9007288706aafe9616f96be4e856fe91722056c40ea579bbfcd95993a6e82e34"
+    }
+  ],
+  "licenseFile": "third_party/fonts/d-din/OFL-1.1.txt",
+  "fontLog": "third_party/fonts/d-din/FONTLOG.txt"
+}

@@ -1,0 +1,198 @@
+# claimspan Source-Available License 1.0
+
+Copyright © 2026 Aliaksei Patapau. All rights reserved.
+
+## 1. Scope
+
+This License applies only to the original claimspan software, source code, documentation, and first-party assets created for claimspan.
+
+Third-party components distributed with or used by claimspan are NOT relicensed under this License. They remain governed exclusively by their respective licenses.
+
+## 2. Ownership
+
+claimspan and its original source code are owned by Aliaksei Patapau.
+
+This License grants limited rights to use the Software. It does not transfer ownership, copyright, trademark rights, or any other intellectual-property rights.
+
+## 3. Permitted Use
+
+You may:
+
+- download and run official, unmodified versions of claimspan;
+- use claimspan for personal, educational, academic, research, governmental, nonprofit, professional, or internal business purposes;
+- inspect and study the publicly available source code;
+- audit the source code for privacy, security, or technical purposes;
+- compile an unmodified copy of the source code for your own permitted use;
+- make copies reasonably necessary to install and use the Software on devices owned or controlled by you or your organization;
+- make backup copies where reasonably necessary.
+
+Professional or commercial use of claimspan as a tool in your own work is permitted.
+
+For example, a journalist, researcher, company, university, investigator, or other organization may use an official unmodified copy of claimspan in its own work.
+
+## 4. No Modification or Derivative Works
+
+Except where applicable law expressly provides otherwise, you may not:
+
+- modify claimspan's original code;
+- adapt, translate, alter, or rearrange claimspan's original code;
+- create derivative works based on claimspan;
+- publish or distribute modified versions;
+- create or distribute unofficial builds containing modifications to claimspan.
+
+Nothing in this section restricts rights that cannot legally be restricted by contract.
+
+This section does not apply to third-party components, which remain governed by their own licenses.
+
+## 5. No Redistribution
+
+Except where applicable law, a third-party component license, or the terms of the hosting platform expressly provide otherwise, you may not redistribute claimspan's original code or official claimspan application as a separate distribution.
+
+Without prior written permission from the Licensor, you may not:
+
+- repackage claimspan;
+- mirror claimspan as a separate product distribution;
+- sell or sublicense claimspan;
+- rent or lease claimspan;
+- bundle claimspan into another commercial product for redistribution;
+- distribute modified claimspan builds as your own product.
+
+Users should obtain official claimspan releases from a distribution channel designated by the Licensor.
+
+Nothing in this section limits redistribution rights independently granted by licenses covering third-party components included with claimspan.
+
+## 6. No Commercial Exploitation of claimspan
+
+You may use claimspan commercially as a tool in your own work.
+
+You may not commercially exploit claimspan itself without prior written permission from the Licensor.
+
+Without such permission, you may not:
+
+- sell claimspan;
+- resell access to claimspan;
+- offer claimspan itself as a hosted or managed software service;
+- white-label claimspan;
+- incorporate claimspan into a commercial software product for redistribution;
+- charge third parties specifically for access to claimspan.
+
+Separate commercial licensing may be available directly from the Licensor.
+
+## 7. Statutory Rights
+
+Nothing in this License limits rights that applicable law makes mandatory or non-waivable.
+
+In particular, where applicable law grants such rights to a lawful user, this License does not prohibit:
+
+- making a backup copy where necessary for lawful use;
+- observing, studying, or testing the functioning of the Software in order to determine the ideas and principles underlying it;
+- reproduction or translation of code where strictly necessary to achieve interoperability with an independently created program and where the legal conditions for such activity are satisfied;
+- any other act that applicable mandatory law expressly permits and does not allow the parties to exclude by contract.
+
+These statutory exceptions do not grant permission to create, market, or distribute an infringing competing version of claimspan.
+
+## 8. GitHub and Hosting-Platform Rights
+
+By publishing claimspan in a public repository on GitHub, the Licensor grants GitHub and its users the rights required by GitHub’s applicable Terms of Service, including the rights to view the repository and reproduce it by forking through GitHub’s functionality. Publication on another hosting platform similarly grants the rights required by that platform’s applicable terms.
+
+Nothing in this License restricts rights independently granted under those platform terms. If a provision of this License conflicts with such rights, those rights prevail to the extent of the conflict.
+
+Creating or possessing a fork does not, by itself, grant permission to modify claimspan’s original code, distribute unofficial builds, sell the Software, or operate it as a hosted service. Except to the extent independently authorized by the applicable platform terms, applicable law, or a separate written agreement with the Licensor, those activities remain subject to the restrictions in this License.
+
+Third-party components remain governed exclusively by their respective licenses.
+
+## 9. Third-Party Components
+
+Third-party components are explicitly excluded from the restrictions imposed on claimspan's original code.
+
+Each third-party component remains governed by its own copyright holder and license.
+
+Where a third-party license grants rights broader than this License, those broader rights apply to that third-party component.
+
+Nothing in this License is intended to restrict rights granted under MIT, BSD, ISC, Apache, LGPL, GPL, OFL, MPL, or any other third-party license applicable to a component distributed with claimspan.
+
+Required copyright notices, attribution, source-code rights, modification rights, redistribution rights, reverse-engineering rights, replacement rights, or other permissions granted by a third-party license remain unaffected.
+
+## 10. Trademarks and Branding
+
+The name `claimspan`, associated logos, icons, visual identity, and other first-party branding are not licensed for use in derivative products.
+
+You may use the name claimspan as reasonably necessary to identify or refer to the official Software.
+
+You may not use claimspan branding in a way that suggests that an unofficial product, service, fork, or distribution is authorized, sponsored, or maintained by the Licensor.
+
+## 11. Notices
+
+You may not remove, obscure, or alter copyright, licensing, attribution, or proprietary notices included with claimspan.
+
+This does not restrict modification or removal of notices where a third-party license expressly permits such action with respect to that third-party component.
+
+## 12. Feedback
+
+Bug reports, suggestions, feature requests, and other feedback are welcome.
+
+By voluntarily submitting non-code feedback, you grant the Licensor a worldwide, perpetual, irrevocable, royalty-free, non-exclusive right to use, reproduce, adapt, implement, publish, and incorporate that feedback into claimspan or other products without compensation or obligation.
+
+Code contributions are not accepted unless separately agreed in writing.
+
+## 13. No Implied Rights
+
+Any right relating to claimspan's original code that is not expressly granted by this License is reserved by the Licensor.
+
+No patent, trademark, trade-secret, copyright, or other intellectual-property license relating to claimspan's original code is granted by implication, estoppel, or otherwise.
+
+Third-party rights remain governed by their respective licenses.
+
+## 14. Termination
+
+Rights granted under this License relating to claimspan terminate automatically if you materially violate its terms.
+
+For a first unintentional violation, the Licensor may restore the License if the violation is fully corrected within 30 days after written notice.
+
+Termination under this License does not terminate rights independently granted by third-party licenses.
+
+Mandatory rights provided by applicable law remain unaffected.
+
+## 15. Disclaimer of Warranty
+
+To the maximum extent permitted by applicable law, claimspan's original software is provided “as is” and “as available”, without warranties of any kind, whether express, implied, or statutory.
+
+The Licensor does not warrant that claimspan will be error-free, uninterrupted, suitable for a particular purpose, or compatible with every system or media format.
+
+Nothing in this License excludes or limits any warranty or liability that cannot legally be excluded or limited.
+
+Third-party components may contain separate warranty disclaimers under their own licenses.
+
+## 16. Limitation of Liability
+
+To the maximum extent permitted by applicable law, the Licensor will not be liable for indirect, incidental, special, consequential, or similar damages arising from the use or inability to use claimspan.
+
+Nothing in this License limits liability where such limitation is prohibited by applicable law.
+
+## 17. Governing Law
+
+This License is governed by the laws of the Republic of Poland and applicable law of the European Union.
+
+Mandatory provisions of applicable law, including mandatory consumer-protection and software-user rights, remain unaffected.
+
+To the extent legally permitted, disputes relating specifically to this License shall be subject to the courts having jurisdiction in Warsaw, Poland.
+
+## 18. Severability
+
+If any provision of this License is held invalid or unenforceable, that provision shall be interpreted or limited to the minimum extent necessary, and the remaining provisions shall remain in effect.
+
+## 19. Future Versions
+
+This License applies only to the version of claimspan distributed with it.
+
+The Licensor may release future versions of claimspan under different licensing terms.
+
+Rights already granted for a particular version remain governed by the License distributed with that version.
+
+---
+
+claimspan is **source-available software**.
+
+It is not licensed as open-source software under the Open Source Definition.
+
+For commercial licensing or other permissions, contact the project owner through the official claimspan repository or project website.

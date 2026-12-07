@@ -1,0 +1,6 @@
+﻿claimspan managed runtime bootstrap
+Target: Windows x86-64
+uv: 0.13.5
+Source: https://github.com/astral-sh/uv/releases/download/0.13.5/uv-x86_64-pc-windows-msvc.zip
+Source archive SHA-256: a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a
+The managed Python environment, wheels, models and caches are downloaded only after explicit user setup.

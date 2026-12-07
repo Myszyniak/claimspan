@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "canonicalNotices": "THIRD_PARTY_NOTICES.md",
+  "controlledComponentsRoot": "third_party",
+  "noticesCommand": "npm run compliance:notices",
+  "correspondingSourceCommand": "npm run third-party:source",
+  "windowsCorrespondingSourceCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-third-party-source.ps1",
+  "releaseEvidence": "GitHub Releases"
+}

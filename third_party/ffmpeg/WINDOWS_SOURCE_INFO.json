@@ -1,0 +1,53 @@
+{
+  "target": "win32-x64",
+  "buildRecipe": "build-windows-x64.sh",
+  "environment": "Native Windows MSYS2 UCRT64/MinGW-w64",
+  "components": [
+    {
+      "name": "FFmpeg",
+      "version": "9.0.2",
+      "archive": "ffmpeg-9.0.2.tar.xz",
+      "url": "https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+      "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+    },
+    {
+      "name": "x264",
+      "version": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55",
+      "archive": "x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2",
+      "url": "https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2",
+      "sha256": "6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224"
+    },
+    {
+      "name": "libvpx",
+      "version": "1.17.0",
+      "archive": "libvpx-1.17.0.tar.gz",
+      "url": "https://github.com/webmproject/libvpx/archive/refs/tags/v1.17.0.tar.gz",
+      "sha256": "1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a"
+    },
+    {
+      "name": "libopus",
+      "version": "1.6.1",
+      "archive": "opus-1.6.1.tar.gz",
+      "url": "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz",
+      "sha256": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
+    },
+    {
+      "name": "zlib",
+      "version": "1.3.2",
+      "archive": "zlib-1.3.2.tar.gz",
+      "url": "https://zlib.net/fossils/zlib-1.3.2.tar.gz",
+      "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+    }
+  ],
+  "licensePolicy": {
+    "ffmpeg": "GPL-2.0-or-later (GPL enabled for libx264)",
+    "forbiddenConfigureSwitches": [
+      "--enable-nonfree",
+      "--enable-version3"
+    ],
+    "forbiddenExternalEncoders": [
+      "libx265",
+      "libfdk_aac"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+  <title id="title">claimspan app icon</title>
+  <desc id="desc">A amber play and waveform symbol on a graphite rounded square.</desc>
+  <rect x="13" y="13" width="74" height="74" rx="18.5" fill="#20232a" stroke="#3e3e3e" stroke-width="2"/>
+  <path transform="translate(11.5 11.5) scale(.77)" fill="#d7a66a" fill-rule="evenodd" d="M14 24C14 15.5 22.4 10.5 30 14.7L79.5 42C86.8 46 86.8 54 79.5 58L30 85.3C22.4 89.5 14 84.5 14 76Z M30 41Q30 37 34 37T38 41V59Q38 63 34 63T30 59Z M43 36Q43 32 47 32T51 36V64Q51 68 47 68T43 64Z M56 45Q56 41 60 41T64 45V55Q64 59 60 59T56 55Z"/>
+</svg>

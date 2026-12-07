@@ -1,0 +1,100 @@
+claimspan controlled media toolchain
+Target: Windows x86-64 (MSYS2 UCRT64/MinGW-w64)
+Minimum Windows: 10 22H2 (build 19045)
+FFmpeg: 9.0.2 (GPL 2 or later; GPL enabled for libx264)
+x264: b35605ace3ddf7c1a5d67a2eb553f034aef41d55 (GPL 2 or later)
+libvpx: 1.17.0
+libopus: 1.6.1
+zlib: 1.3.2
+
+Configure output:
+
+  configuration:
+    --prefix=/c/claimspan-ffmpeg-win32-x64/output
+    --bindir=/c/claimspan-ffmpeg-win32-x64/output/bin
+    --target-os=mingw32
+    --arch=x86_64
+    --cc=gcc
+    --enable-static
+    --disable-shared
+    --disable-autodetect
+    --enable-libvpx
+    --enable-libopus
+    --enable-libx264
+    --enable-gpl
+    --enable-zlib
+    --disable-debug
+    --disable-doc
+    --disable-ffplay
+    --enable-w32threads
+    --pkg-config-flags=--static
+    --extra-cflags=-I/c/claimspan-ffmpeg-win32-x64/prefix/include
+    --extra-ldflags='-static -L/c/claimspan-ffmpeg-win32-x64/prefix/lib'
+    --extra-libs='-lws2_32 -lm'
+
+Exiting with exit code 0
+
+PE inventory:
+
+C:/claimspan-build/current/third_party/ffmpeg/win32-x64/ffmpeg.exe:     file format pei-x86-64
+architecture: i386:x86-64, flags 0x00000103:
+HAS_RELOC, EXEC_P, D_PAGED
+start address 0x0000000140001490
+
+
+C:/claimspan-build/current/third_party/ffmpeg/win32-x64/ffprobe.exe:     file format pei-x86-64
+architecture: i386:x86-64, flags 0x00000103:
+HAS_RELOC, EXEC_P, D_PAGED
+start address 0x0000000140001490
+
+
+Runtime imports:
+	DLL Name: bcrypt.dll
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: api-ms-win-crt-conio-l1-1-0.dll
+	DLL Name: api-ms-win-crt-convert-l1-1-0.dll
+	DLL Name: api-ms-win-crt-environment-l1-1-0.dll
+	DLL Name: api-ms-win-crt-filesystem-l1-1-0.dll
+	DLL Name: api-ms-win-crt-heap-l1-1-0.dll
+	DLL Name: api-ms-win-crt-locale-l1-1-0.dll
+	DLL Name: api-ms-win-crt-math-l1-1-0.dll
+	DLL Name: api-ms-win-crt-private-l1-1-0.dll
+	DLL Name: api-ms-win-crt-runtime-l1-1-0.dll
+	DLL Name: api-ms-win-crt-stdio-l1-1-0.dll
+	DLL Name: api-ms-win-crt-string-l1-1-0.dll
+	DLL Name: api-ms-win-crt-time-l1-1-0.dll
+	DLL Name: api-ms-win-crt-utility-l1-1-0.dll
+	DLL Name: ole32.dll
+	DLL Name: OLEAUT32.dll
+	DLL Name: SHELL32.dll
+	DLL Name: SHLWAPI.dll
+	DLL Name: USER32.dll
+	DLL Name: AVICAP32.dll
+	DLL Name: WS2_32.dll
+	DLL Name: bcrypt.dll
+	DLL Name: GDI32.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: api-ms-win-crt-convert-l1-1-0.dll
+	DLL Name: api-ms-win-crt-environment-l1-1-0.dll
+	DLL Name: api-ms-win-crt-filesystem-l1-1-0.dll
+	DLL Name: api-ms-win-crt-heap-l1-1-0.dll
+	DLL Name: api-ms-win-crt-locale-l1-1-0.dll
+	DLL Name: api-ms-win-crt-math-l1-1-0.dll
+	DLL Name: api-ms-win-crt-private-l1-1-0.dll
+	DLL Name: api-ms-win-crt-runtime-l1-1-0.dll
+	DLL Name: api-ms-win-crt-stdio-l1-1-0.dll
+	DLL Name: api-ms-win-crt-string-l1-1-0.dll
+	DLL Name: api-ms-win-crt-time-l1-1-0.dll
+	DLL Name: api-ms-win-crt-utility-l1-1-0.dll
+	DLL Name: ole32.dll
+	DLL Name: OLEAUT32.dll
+	DLL Name: SHELL32.dll
+	DLL Name: SHLWAPI.dll
+	DLL Name: USER32.dll
+	DLL Name: AVICAP32.dll
+	DLL Name: WS2_32.dll
+
+Hashes:
+e684c6db11ec94f892ca395950f2f56ea1d53959dbb08acbdbdf0b326ff544ef *ffmpeg.exe
+0437271fa709da2f93f2bb939a8ae6fdfa3ead3f8efb854b93e4bff59766180c *ffprobe.exe

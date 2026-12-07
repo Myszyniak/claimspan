@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "applicationVersion": "0.6.31",
+  "minimumWindows": {
+    "name": "Windows 10 22H2",
+    "build": 19045
+  },
+  "python": {
+    "version": "3.12.15",
+    "build": "20261021",
+    "manager": "uv",
+    "managerVersion": "0.13.5"
+  },
+  "cuda": {
+    "major": 12,
+    "cudnnMajor": 9,
+    "cublasVersion": "12.9.2.10",
+    "cudnnVersion": "9.27.0.42",
+    "baseInstallerIncludesCuda": false,
+    "healthRequiresInference": true
+  },
+  "targets": {
+    "win32-x64": {
+      "electronArch": "x64",
+      "machine": "x86_64",
+      "uvArchive": "uv-x86_64-pc-windows-msvc.zip",
+      "uvSha256": "a38b8d1902b7cfbc76b423ba1bb456f623f42064cdc72628b6075b89afd1019a",
+      "runtimeDirectory": "third_party/runtime/win32-x64",
+      "requirements": "third_party/transcription/requirements-win32-x64.lock",
+      "cudaRequirements": "third_party/transcription/requirements-windows-cuda-win32-x64.lock",
+      "preferredBackend": "faster-whisper-cpu",
+      "fallbackBackend": "faster-whisper-cpu",
+      "acceleration": "optional-cuda12"
+    }
+  }
+}

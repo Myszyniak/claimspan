@@ -1,0 +1,4 @@
+# Optional Windows x64 acceleration payload. This is installed only after an
+# NVIDIA device is detected and never ships in the base claimspan installer.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.27.0.42

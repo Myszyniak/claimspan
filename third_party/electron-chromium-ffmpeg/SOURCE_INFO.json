@@ -1,0 +1,57 @@
+{
+  "electron": "45.1.0",
+  "electronTag": "v45.1.0",
+  "electronRevision": "45d20ec03000aac41e73b2abdb707936b4f98ed0",
+  "electronSourceRepository": "https://github.com/electron/electron",
+  "electronSourceArchiveSha256": "023fec7887359eeff6981ba34485b7849e0bb258f2e4f7e97474023cd6f8e54d",
+  "chromium": "156.0.8078.49",
+  "chromiumRevision": "29eb03535d5f2f4f899b95f22a92413ffde5284e",
+  "chromiumDepsSha256": "3535b3175635f9984c82a3f0c2a8e70f0ed2cfdb2a352f40446c9fddf2490703",
+  "chromiumFfmpegRevision": "9db86ce5b5b454dfc96c435f9f0723012980c37f",
+  "embeddedFfmpegVersion": "git-2026-08-25-e5441fe421",
+  "lastUpstreamMerge": "a1050d48b0df3f7c3fa1c631ec8e82528b3f7c85",
+  "license": "LGPL-2.1-or-later",
+  "distributedBinary": "libffmpeg.so",
+  "distributedBinarySha256": "c5612a9edd7c6b9e9fd2b9eb883a19fa4600e3aaa5687326d22e646438f9a195",
+  "sourceRepository": "https://chromium.googlesource.com/chromium/third_party/ffmpeg",
+  "sourceRevision": "9db86ce5b5b454dfc96c435f9f0723012980c37f",
+  "sourceTransportUrl": "https://chromium.googlesource.com/chromium/third_party/ffmpeg/+archive/9db86ce5b5b454dfc96c435f9f0723012980c37f.tar.gz",
+  "normalizedSourceTreeArchive": "chromium-ffmpeg-9db86ce5b5b454dfc96c435f9f0723012980c37f.normalized.tar",
+  "normalizedSourceTreeSha256": "0459748b595266792ea260fcd6f57cf7e50054b8d95acdc6167be477e5685207",
+  "sourceNormalization": "tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner",
+  "patches": [
+    {
+      "path": "electron-build/patches/ffmpeg/link_with_loader_path.patch",
+      "scope": "macOS loader path only; included because it is in the exact Electron 45.1.0 patch set and does not alter the Linux binary"
+    }
+  ],
+  "configurationFiles": [
+    "chromium-ffmpeg-source/BUILD.gn",
+    "chromium-ffmpeg-source/ffmpeg_generated.gni",
+    "chromium-ffmpeg-source/ffmpeg_options.gni",
+    "chromium-ffmpeg-source/chromium/config/Chrome/linux/x64/",
+    "chromium-ffmpeg-source/chromium/config/Chromium/linux/x64/",
+    "chromium-ffmpeg-source/chromium/patches/config_flag_changes.txt",
+    "electron-build/build/args/all.gn",
+    "electron-build/build/args/ffmpeg.gn",
+    "electron-build/build/args/release.gn",
+    "electron-build/DEPS",
+    "chromium/DEPS"
+  ],
+  "buildArguments": {
+    "is_component_build": false,
+    "is_component_ffmpeg": true,
+    "is_official_build": true,
+    "ffmpeg_branding": "Chrome",
+    "proprietary_codecs": true,
+    "source": "electron-build/build/args/release.gn imports all.gn; ffmpeg.gn is the separately published non-proprietary alternative and is not the main Electron release library"
+  },
+  "correspondingSourceArtifactPattern": "claimspan-third-party-source-<claimspan-version>.tar.xz",
+  "replacement": {
+    "separateSharedLibrary": true,
+    "soname": "libffmpeg.so",
+    "runpath": "$ORIGIN",
+    "integrityCheck": false,
+    "abiRequirement": "A replacement must preserve the Chromium FFmpeg ABI and enabled symbols expected by Electron 45.1.0."
+  }
+}

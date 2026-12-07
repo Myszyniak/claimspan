@@ -1,0 +1,12 @@
+{
+  "linux-x64": {
+    "directory": "third_party/ffmpeg/linux-x64",
+    "ffmpeg": "ffmpeg",
+    "ffprobe": "ffprobe"
+  },
+  "win32-x64": {
+    "directory": "third_party/ffmpeg/win32-x64",
+    "ffmpeg": "ffmpeg.exe",
+    "ffprobe": "ffprobe.exe"
+  }
+}

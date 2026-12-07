@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist-electron",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": ["electron/**/*.ts", "src/shared/**/*.ts", "src/lib/transcriptSearch.ts", "src/lib/projectBrowser.ts", "src/lib/layout.ts", "src/lib/workspaceLayout.ts", "src/lib/matrixPersistence.ts"],
+  "exclude": ["**/*.test.ts"]
+}

@@ -1,0 +1,134 @@
+@property --dock-ratio {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+.dock-workspace {
+  position: relative;
+  display: grid;
+  grid-template-rows: 32px minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cs-canvas);
+  color: var(--cs-text);
+}
+.dock-workspace.external-layout-control { grid-template-rows: minmax(0, 1fr) auto; }
+
+.dock-workspace-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--cs-border);
+  background: var(--cs-surface-2);
+  z-index: 80;
+}
+
+.dock-workspace-menu-wrap { position: relative; }
+.dock-workspace-menu {
+  position: absolute;
+  z-index: 200;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  min-width: 210px;
+  padding: 6px;
+  border: 1px solid var(--cs-border-strong);
+  background: var(--cs-surface-2);
+  box-shadow: 0 12px 30px color-mix(in srgb, #000 36%, transparent);
+}
+.dock-workspace-menu > strong { padding: 6px 8px 3px; color: var(--cs-text-muted); font-size: 9px; text-transform: uppercase; }
+.dock-workspace-menu button { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 7px 8px; border: 0; background: transparent; color: var(--cs-text); text-align: left; }
+.dock-workspace-menu button:hover { background: var(--cs-control-hover); }
+.dock-workspace-menu > div { display: grid; grid-template-columns: minmax(0, 1fr) 28px; }
+.dock-workspace-menu hr { width: 100%; margin: 5px 0; border: 0; border-top: 1px solid var(--cs-border); }
+
+.dock-workspace-surface { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.dock-workspace-empty { display: grid; place-items: center; width: 100%; height: 100%; color: var(--cs-text-muted); }
+.dock-split { display: grid; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.dock-live-reflow .dock-split { transition: grid-template-columns 90ms cubic-bezier(.2,.75,.25,1), grid-template-rows 90ms cubic-bezier(.2,.75,.25,1); }
+.dock-split.horizontal { grid-template-columns: minmax(0, var(--dock-ratio)) 5px minmax(0, calc(100% - var(--dock-ratio) - 5px)); }
+.dock-split.vertical { grid-template-rows: minmax(0, var(--dock-ratio)) 5px minmax(0, calc(100% - var(--dock-ratio) - 5px)); }
+.dock-split-child { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.dock-split-resizer { position: relative; z-index: 30; min-width: 0; min-height: 0; padding: 0; border: 0; background: var(--cs-border); }
+.dock-split-resizer::after { content: ''; position: absolute; inset: 1px; background: transparent; }
+.dock-split-resizer:hover::after, .dock-split-resizer:focus-visible::after { background: var(--cs-focus); }
+.dock-split.horizontal > .dock-split-resizer { cursor: col-resize; }
+.dock-split.vertical > .dock-split-resizer { cursor: row-resize; }
+
+.dock-leaf { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.dock-leaf:not(:has(.dock-tabs)) { grid-template-rows: minmax(0, 1fr); }
+.dock-tabs { display: flex; min-width: 0; overflow-x: auto; border-bottom: 1px solid var(--cs-border); background: var(--cs-surface-3); scrollbar-width: thin; }
+.dock-tabs button { flex: 0 1 auto; min-width: 84px; padding: 5px 9px; overflow: hidden; border: 0; border-right: 1px solid var(--cs-border); background: transparent; color: var(--cs-text-muted); text-overflow: ellipsis; white-space: nowrap; text-transform: capitalize; }
+.dock-tabs button[aria-selected="true"] { background: var(--cs-surface-1); color: var(--cs-text); box-shadow: inset 0 -2px var(--cs-accent); }
+.dock-leaf-content { min-width: 0; min-height: 0; overflow: hidden; }
+.dock-tab-panel { width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.dock-tab-panel[hidden] { display: none; }
+
+.dock-panel { display: grid; grid-template-rows: 27px minmax(0, 1fr); width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--cs-border-strong) 72%, transparent); background: var(--cs-surface-1); color: var(--cs-text); }
+.dock-panel-slot, .dock-panel-host { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.dock-panel-parking { display: none; }
+.dock-panel.workspace-maximized { position: fixed !important; z-index: 1000; inset: 0 !important; width: 100vw !important; height: 100vh !important; min-width: 0 !important; min-height: 0 !important; border: 0; box-shadow: none; }
+.dock-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; min-width: 0; padding: 0 4px 0 7px; border-bottom: 1px solid var(--cs-border); background: var(--cs-surface-2); user-select: none; touch-action: none; }
+.dock-panel-title { display: flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; color: var(--cs-text-secondary); font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; cursor: grab; }
+.dock-panel-title:active { cursor: grabbing; }
+.dock-panel-actions { display: flex; align-items: center; gap: 1px; opacity: .25; transition: opacity 100ms ease; }
+.dock-panel:hover .dock-panel-actions, .dock-panel:focus-within .dock-panel-actions, .dock-panel.detached .dock-panel-actions { opacity: 1; }
+.dock-panel-actions button { display: grid; place-items: center; width: 22px; height: 21px; padding: 0; border: 0; background: transparent; color: var(--cs-text-secondary); }
+.dock-panel-actions button:hover { background: var(--cs-control-hover); color: var(--cs-text); }
+.dock-panel-body { position: relative; min-width: 0; min-height: 0; overflow: auto; }
+.dock-panel-body:has(> .expanded-transcript-shell) { overflow: hidden; }
+.dock-panel-body > :is(.timeline-frame, .player-strip, .expanded-text, .expanded-transcript-shell, .project-browser-panel, .inspector, .codex-panel, .research-workspace, .matrix-workspace, .matrix-launcher-embedded, .event-timeline-view) { width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; position: relative !important; inset: auto !important; }
+.dock-panel-body > .codex-panel .codex-panel-body { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.dock-panel-body > .codex-panel .codex-messages { flex: 1 0 96px; }
+.dock-panel-body > .player-strip { overflow: auto; overscroll-behavior: contain; }
+.dock-panel-body :is(.timeline-scroll, .expanded-text, .project-browser-scroll, .inspector-scroll, .research-workspace-grid > main, .research-tab-scroll, .matrix-browser, .matrix-inspector) { overscroll-behavior: contain; }
+.dock-panel-unavailable { display: grid; place-items: center; width: 100%; height: 100%; padding: 20px; color: var(--cs-text-muted); text-align: center; }
+.research-workspace-embedded { position: absolute; inset: 0; min-width: 0; min-height: 0; overflow: hidden; }
+.research-workspace-embedded > .research-workspace { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+.report-generator-workspace, .project-evidence-workspace, .research-cases-workspace { grid-template-rows: 58px minmax(0, 1fr); }
+
+.dock-preview-slot { position: relative; display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--cs-focus) 72%, var(--cs-border)); background: color-mix(in srgb, var(--cs-selected) 22%, var(--cs-surface-1)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cs-focus) 18%, transparent); animation: dock-preview-arrive 90ms ease-out; }
+.dock-preview-slot > span { display: flex; align-items: center; gap: 5px; max-width: calc(100% - 16px); padding: 4px 7px; overflow: hidden; border: 1px solid var(--cs-border-strong); background: color-mix(in srgb, var(--cs-surface-2) 92%, transparent); color: var(--cs-text-secondary); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.dock-preview-slot::after { content: ''; position: absolute; background: var(--cs-focus); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cs-focus) 24%, transparent); }
+.dock-preview-slot.left::after { inset: 0 auto 0 0; width: 2px; }.dock-preview-slot.right::after { inset: 0 0 0 auto; width: 2px; }
+.dock-preview-slot.top::after { inset: 0 0 auto; height: 2px; }.dock-preview-slot.bottom::after { inset: auto 0 0; height: 2px; }
+.dock-preview-slot.tab::after { inset: 0; border: 1px solid var(--cs-focus); background: transparent; box-shadow: none; }
+@keyframes dock-preview-arrive { from { opacity: .45; } to { opacity: 1; } }
+
+.dock-drag-parking { position: fixed; z-index: -1; left: -200vw; top: 0; overflow: hidden; opacity: 0; pointer-events: none; contain: layout paint; }
+.dock-drag-avatar { position: fixed; z-index: 2000; left: 0; top: 0; display: flex; align-items: center; gap: 6px; max-width: 260px; padding: 5px 8px; pointer-events: none; border: 1px solid var(--cs-border-strong); background: color-mix(in srgb, var(--cs-surface-2) 94%, transparent); box-shadow: 0 8px 22px color-mix(in srgb, #000 32%, transparent); color: var(--cs-text); font-size: 9px; will-change: transform; }
+.dock-drag-avatar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-pointer-dragging, .dock-pointer-dragging * { cursor: grabbing !important; user-select: none !important; }
+
+.dock-floating-layer { position: absolute; z-index: 100; inset: 0; pointer-events: none; }
+.dock-floating-panel { position: absolute; min-width: 320px; min-height: 220px; overflow: auto; resize: both; pointer-events: auto; border: 1px solid var(--cs-border-strong); box-shadow: 0 16px 44px color-mix(in srgb, #000 48%, transparent); }
+
+.dock-minimized-bar { z-index: 90; display: flex; align-items: center; gap: 4px; min-height: 31px; padding: 3px 6px; overflow-x: auto; border-top: 1px solid var(--cs-border); background: var(--cs-surface-2); }
+.dock-minimized-bar button { display: flex; align-items: center; gap: 6px; max-width: 240px; padding: 5px 8px; overflow: hidden; border: 1px solid var(--cs-border); background: var(--cs-control); color: var(--cs-text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.dock-minimized-bar button:hover { background: var(--cs-control-hover); color: var(--cs-text); }
+.dock-workspace-notice { position: absolute; z-index: 300; right: 12px; bottom: 42px; padding: 7px 10px; border: 1px solid var(--cs-border-strong); background: var(--cs-surface-2); box-shadow: 0 8px 24px color-mix(in srgb, #000 35%, transparent); color: var(--cs-text); }
+.workspace-preset-dialog { width: min(460px, calc(100vw - 24px)); }
+.workspace-preset-dialog .modal-title { margin-bottom: 15px; }
+.workspace-preset-dialog p { margin: -2px 0 12px; color: var(--cs-text-muted); font-size: 10px; line-height: 1.45; }
+
+.detached-panel-root { position: fixed; inset: 0; min-width: 0; min-height: 0; overflow: hidden; background: var(--cs-canvas); }
+.detached-panel-root > .dock-panel { position: absolute; inset: 0; }
+
+@media (max-width: 760px) {
+  .dock-workspace { grid-template-rows: 29px minmax(0, 1fr) auto; }
+  .dock-workspace.external-layout-control { grid-template-rows: minmax(0, 1fr) auto; }
+  .dock-panel-header { height: 25px; }
+  .dock-panel-actions { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-live-reflow .dock-split { transition: none; }
+  .dock-preview-slot { animation: none; }
+}

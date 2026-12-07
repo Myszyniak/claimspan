@@ -1,0 +1,177 @@
+{
+  "name": "claimspan",
+  "version": "0.6.31",
+  "private": true,
+  "description": "Local-first evidence-oriented source-media research workstation",
+  "main": "dist-electron/electron/main.js",
+  "author": "Aliaksei Patapau",
+  "homepage": "https://github.com/Myszyniak/claimspan",
+  "desktopName": "claimspan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Myszyniak/claimspan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Myszyniak/claimspan/issues"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "npm run build:electron && node scripts/dev.mjs",
+    "build:electron": "npm run clean:electron && tsc -p tsconfig.electron.json",
+    "assets:generate": "python3 scripts/generate-brand-assets.py",
+    "clean:electron": "node -e \"require('fs').rmSync('dist-electron',{recursive:true,force:true})\"",
+    "build": "npm run build:electron && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "npm run build:electron && node --test scripts/research-chat.test.mjs scripts/theme.test.mjs scripts/evidence-matrix.test.mjs scripts/ux-stability.test.mjs scripts/scenario-matrix.test.mjs scripts/workspace-layout.test.mjs scripts/local-ai.test.mjs scripts/reliability-storage.test.mjs scripts/reliability-media.test.mjs scripts/reliability-report.test.mjs scripts/reliability-waveform.test.mjs scripts/reliability-matrix.test.mjs scripts/reliability-process.test.mjs scripts/e2e-platform.test.mjs",
+    "test:scenarios": "npm run build:electron && node --test scripts/scenario-matrix.test.mjs",
+    "test:e2e:smoke": "npm run build && node scripts/live-electron.e2e.mjs smoke",
+    "test:e2e:reliability": "npm run build && node scripts/reliability-ui.e2e.mjs",
+    "test:e2e:matrix": "npm run build && node scripts/reliability-matrix.e2e.mjs",
+    "test:e2e:chat": "npm run build && node scripts/reliability-chat.e2e.mjs",
+    "test:e2e:exports": "npm run build && node scripts/reliability-export.e2e.mjs",
+    "test:stateful": "npm run build:electron && node scripts/reliability-stateful.mjs",
+    "test:media-live": "npm run build:electron && node scripts/reliability-media-live.mjs",
+    "test:e2e:transcription-cpu": "npm run build && node scripts/reliability-transcription-cpu.e2e.mjs",
+    "test:e2e:codecs": "npm run build && node scripts/reliability-codecs.e2e.mjs",
+    "test:e2e:large-canvas": "npm run build && node scripts/reliability-large-canvas.e2e.mjs",
+    "test:e2e:local-ai": "npm run build && node scripts/reliability-local-ai.e2e.mjs",
+    "test:e2e:full": "npm run build && node scripts/live-electron.e2e.mjs full",
+    "test:e2e:faults": "npm run build && node scripts/live-electron.e2e.mjs faults",
+    "test:e2e:soak": "npm run build && node scripts/live-electron.e2e.mjs soak",
+    "test:e2e:resources": "npm run build && node scripts/live-electron.e2e.mjs resources",
+    "test:e2e:transcription-real": "npm run build && node scripts/targeted-transcription.e2e.mjs",
+    "test:e2e:transcription-real:cpu": "npm run test:e2e:transcription-real",
+    "test:e2e:transcription-real:cuda": "npm run test:e2e:transcription-real",
+    "test:e2e:ffmpeg-kill": "npm run build && node scripts/ffmpeg-kill.e2e.mjs",
+    "test:e2e:resource-native": "node scripts/native-resource-profile.mjs",
+    "test:e2e:release": "npm run dist:dir && node scripts/release-electron-smoke.mjs",
+    "test:pdf": "electron scripts/pdf-report.integration.mjs",
+    "build:third-party": "bash third_party/ffmpeg/build-linux-x64.sh",
+    "prepare:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-windows-runtime.ps1",
+    "build:windows:ffmpeg": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-ffmpeg.ps1",
+    "compliance:notices": "node scripts/generate-third-party-notices.mjs",
+    "third-party:source": "bash scripts/build-third-party-source.sh",
+    "dist": "npm run compliance:notices && npm run build && electron-builder --config build/electron-builder.cjs --linux deb tar.gz",
+    "dist:dir": "npm run compliance:notices && npm run build && electron-builder --config build/electron-builder.cjs --dir",
+    "dist:windows": "node scripts/dist-windows.mjs",
+    "dist:windows:vm": "node scripts/windows-vm-build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "archiver": "8.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "yauzl": "^2.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/yauzl": "2.10.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "45.1.0",
+    "electron-builder": "27.0.0-alpha.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1"
+  },
+  "overrides": {
+    "archiver": {
+      "readdir-glob": "4.0.0"
+    },
+    "cross-spawn": "7.1.2",
+    "minimatch": "11.0.10",
+    "tar": "8.1.4"
+  },
+  "build": {
+    "appId": "org.claimspan.app",
+    "productName": "claimspan",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "copyright": "Copyright © 2026 Aliaksei Patapau",
+    "asar": true,
+    "fileAssociations": [
+      {
+        "ext": "claimspan",
+        "name": "claimspan Project",
+        "description": "claimspan research project",
+        "icon": "claimspan-project.ico"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "third_party/ffmpeg/linux-x64",
+        "to": "third_party/ffmpeg/linux-x64",
+        "filter": [
+          "ffmpeg",
+          "ffprobe",
+          "BUILD_INFO.txt",
+          "SHA256SUMS"
+        ]
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "third_party/licenses",
+        "to": "third_party/licenses"
+      },
+      {
+        "from": "third_party/electron-chromium-ffmpeg",
+        "to": "third_party/electron-chromium-ffmpeg",
+        "filter": [
+          "README.md",
+          "SOURCE_INFO.json",
+          "SHA256SUMS"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "tar.gz"
+      ],
+      "category": "Education",
+      "maintainer": "Aliaksei Patapau",
+      "icon": "build/icons",
+      "artifactName": "claimspan-${version}-${arch}.${ext}",
+      "executableName": "claimspan",
+      "executableArgs": [
+        "%F"
+      ],
+      "desktop": {
+        "entry": {
+          "MimeType": "application/x-claimspan;"
+        }
+      }
+    },
+    "deb": {
+      "packageName": "claimspan",
+      "afterInstall": "build/after-install.sh",
+      "afterRemove": "build/after-remove.sh",
+      "fpm": [
+        "--depends=libc6 (>= 2.43)",
+        "--replaces=research-timeline",
+        "--conflicts=research-timeline",
+        "--provides=research-timeline"
+      ]
+    }
+  }
+}
