@@ -4,7 +4,8 @@ set -euo pipefail
 export LC_ALL=C
 export TZ=UTC
 
-repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+recipe_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "$recipe_root/../.." && pwd)"
 work_root="${CLAIMSPAN_FFMPEG_WORK_ROOT:-/tmp/claimspan-ffmpeg-build}"
 download_root="${CLAIMSPAN_FFMPEG_DOWNLOAD_ROOT:-/tmp/claimspan-third-party}"
 jobs="${CLAIMSPAN_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf '2')}"
@@ -23,7 +24,11 @@ mkdir -p "$download_root" "$work_root"
 download() {
   local url="$1" name="$2" expected="$3"
   if [[ ! -f "$download_root/$name" ]]; then
-    curl --fail --location --proto '=https' --tlsv1.2 "$url" --output "$download_root/$name"
+    if [[ -f "$recipe_root/sources/$name" ]]; then
+      cp "$recipe_root/sources/$name" "$download_root/$name"
+    else
+      curl --fail --location --retry 3 --proto '=https' --tlsv1.2 "$url" --output "$download_root/$name"
+    fi
   fi
   printf '%s  %s\n' "$expected" "$download_root/$name" | sha256sum --check --status || {
     printf 'Checksum mismatch: %s\n' "$name" >&2

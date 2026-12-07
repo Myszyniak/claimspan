@@ -9,5 +9,7 @@ The executables are distributed under [GPL-2.0-or-later](../../licenses/FFmpeg-C
 The [third-party notices](../../../THIRD_PARTY_NOTICES.md) list their components
 and licenses. The Linux native package artifact in GitHub Actions includes the
 matching corresponding source archive with the inputs and build recipes.
+The pinned x264 source archive under `../sources/` supplies the exact source
+bytes when VideoLAN's download endpoint presents an automated-client challenge.
 The Windows tools match the
 [Windows v0.6.31 source archive](https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/claimspan-windows-0.6.31-third-party-source.zip).
