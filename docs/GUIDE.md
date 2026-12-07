@@ -1,51 +1,82 @@
 # claimspan user and developer guide
 
-See [the README](../README.md) for supported platforms and installation.
+If you haven't installed claimspan yet, see the [README](../README.md) for downloads, installation instructions and supported platforms.
 
 ## Research workflow
 
-Choose a workspace → create one or more projects → add source media → transcribe locally or import subtitles → select exact words/times → create segments → record notes and sources → connect evidence → optionally combine material in Research Cases and workspace Evidence Matrices → author an Evidence Report → export PDF, source-quality clips, a summary, a `.claimspan` project, or a dependency-aware `.claimspan-matrix` bundle.
+Start by choosing a workspace and creating a project. Import a video or an audio recording, generate a transcript locally or import subtitles if you already have them.
 
-No AI configuration is required. New projects default to provider **None**.
+From there, you can select parts of the recording, create segments, take notes, add sources and connect your findings. If you have a lot of material, you can organise it into Research Cases or bring several projects together in an Evidence Matrix.
 
-Useful controls:
+When you want to share your findings, you can export a PDF report, a summary, clips from the original recording or an entire project as a `.claimspan` file. If your research spans several projects, you can also export the Matrix and its dependencies as a `.claimspan-matrix` file.
 
-- `Ctrl+F` searches the active Transcript or Project Browser. Transcript search covers the complete word index, highlights every Unicode match, shows next/previous controls and right-edge position markers, and can seek to the selected match without starting playback. Project Browser search covers collapsed and off-screen segments, cases, tags, statuses, sources, evidence, reports, and events.
-- Drag words, the ruler, waveform, or a track to select a sub-second range; `Enter` creates a segment.
-- `Space`/`K` toggles playback; `J`/`L` seek five seconds; arrows seek one second; Alt+Arrow seeks 0.1 second.
-- With the pointer over the timeline, each wheel step seeks exactly 0.25 seconds. Zoom uses the toolbar.
-- For video, `F`, double-click, or the player button opens full screen with a simple seek bar and speeds up to 3×.
-- Drag any workspace panel header to dock it left, right, above, below, or as a tab. The workspace opens and resizes the proposed position live under the pointer; release accepts what is visible and Escape cancels without changing the saved layout. Panels can also float inside claimspan, fill the application viewport, or detach into a native window on another monitor.
-- Media Player and Transcript are independent synchronized panels. Panel dividers resize nested splits. Restore minimized panels from the bar at the bottom of the workspace.
-- **Layout** restores the default workspace and saves custom layouts. Per-project and per-Matrix arrangements are restored automatically.
-- Start/End follows the manual selection, selected segment, or complete video.
-- Deleting a segment moves its folder to project trash and removes its now-unused automatic lane.
-- **Project context** edits `RESEARCH_CONTEXT.md`, which is included in provider requests but remains useful as ordinary project documentation without AI.
+You don't need AI to do any of this. It is an optional tool, not a requirement. New projects use **None** as their default AI provider.
 
-The workspace is responsive from reduced laptop windows through 21:9, 32:9, portrait, and high-resolution displays. Panels retain minimum usable sizes, tab groups scroll when necessary, and detached native windows use Electron display-independent coordinates so mixed DPI and negative monitor positions remain valid. If a saved display disappears, detached bounds are recovered onto an accessible display. Typography follows Chromium CSS pixels and the operating-system scale at 100–200% without an additional application-wide transform.
+### Working with recordings and transcripts
 
-Project tools keep research alongside the source material.
+- `Ctrl+F` searches the active Transcript or Project Browser. Transcript search covers all words, highlights Unicode matches and marks their positions on the right. Use the next/previous controls to move between results and jump to a match without starting playback. In the Project Browser, you can also find collapsed or off-screen segments, cases, tags, statuses, sources, evidence, reports and events.
+- Drag across words, the ruler, waveform or a timeline track to select a range, even if it is shorter than a second. Press `Enter` to turn it into a segment.
+- `Space` or `K` plays and pauses. `J` and `L` move five seconds backwards and forwards. The arrow keys move one second, or 0.1 second with `Alt` held down.
+- Scroll over the timeline to move through the recording in steps of 0.25 seconds. Use the toolbar to zoom.
+- Press `F`, double-click the video or use the player button for full screen. Full-screen playback has its own seek bar and supports speeds up to 3×.
+- Start/End follows your current selection, the selected segment or the entire video.
+- Deleting a segment moves its folder to the project's trash. Its automatically created lane is also removed if it is no longer needed.
+- Use **Project context** to edit `RESEARCH_CONTEXT.md`. I added this so you can keep general research instructions and background information in one place. The file is also included in AI provider requests if you use Research Chat.
 
-- **Research Cases** combine any number of segments and project evidence while retaining independent notes, tags, status, color, sources, and provider-neutral chat history. Complete large contexts are processed in controlled batches; intermediate AI ledgers are marked as navigation aids, never original evidence.
-- **Project evidence relationships** relate segments, cases, sources, documents, and calendar events inside one project. Custom definitions include color, line style, direction, and description.
-- **Context Lens** optionally expands transcript context before and after an individual segment while preserving its original boundaries. Global defaults are disabled by default and configurable in Settings.
-- **Evidence Reports** are available under **Generate report** in the project toolbar. They remain structured, editable project data and export to local PDF. Manual editing works without AI; optional AI arrangement accepts only validated stable references and never rewrites canonical evidence.
+### Workspace layout
+
+You can arrange the workspace however you prefer. Drag a panel by its header to move it to the left, right, above or below another panel, or put them together as tabs. The layout adjusts as you drag, so you can see where the panel will end up. Release it to accept the layout or press `Esc` to cancel.
+
+Panels can float inside claimspan, fill the application window or open in a separate native window on another monitor. Media Player and Transcript are separate panels, but they stay in sync. Drag the dividers to resize panels and use the bar at the bottom to restore minimised ones.
+
+Use **Layout** to save an arrangement or return to the default. claimspan also remembers individual project and Matrix layouts.
+
+The interface is designed to work on smaller laptop windows as well as 21:9, 32:9, portrait and high-resolution displays. Panels have minimum usable sizes and tabs scroll when there isn't enough room. Detached windows use Electron's display-independent coordinates to handle mixed DPI and monitors with negative coordinates. If a monitor is disconnected, claimspan brings its windows back onto an available display. Text follows Chromium CSS pixels and the operating system's 100–200% scaling without an extra application-wide scaling layer.
+
+### Research tools
+
+**Research Cases** are useful when several segments or pieces of evidence belong to the same part of your investigation. Each case can have its own notes, tags, status, colour, sources and chat history. Large AI contexts are processed in batches without dropping the full context. Intermediate AI ledgers are there to help you navigate the material, not to serve as original evidence.
+
+**Project evidence relationships** let you connect segments, cases, sources, documents and calendar events within a project. You can define your own relationship types, including their colour, line style, direction and description.
+
+**Context Lens** lets you read more of the transcript before or after a segment without changing the segment itself. Global defaults are off initially and can be configured in Settings.
+
+**Evidence Reports** are available under **Generate report** in the project toolbar. You can write and edit a report yourself and export it to PDF. Reports remain editable project data. AI can optionally help arrange the material using validated, stable evidence references, but it does not rewrite the original evidence.
 
 ### Workspace Evidence Matrices
 
-Evidence Matrices are saved as workspace documents. Create one from the home screen or from a project. A **Project-only Matrix** is visible inside its owner project. A **Cross-project Matrix** can include selected projects or all current and future projects. Open the same saved Matrix in its own window or inside a project. A Matrix can contain selected timeline ranges, whole segments, notes, source links, Research Chat answers, Research Cases, case-chat excerpts, evidence artifacts, and calendar events. When exactly one Matrix exists, **Add to Evidence Matrix** adds directly; otherwise claimspan asks which Matrix to use or creates one without leaving the project.
+I wanted a way to work with evidence from different recordings and projects without having to keep switching between them. That is what the Evidence Matrix is for.
 
-Each Matrix combines open or closed projects on a freeform Canvas with movable and resizable nodes, typed connections, visual regions, multiple independent historical timelines, undo/redo, zoom, pan, multi-selection, and saved viewport state. Selecting exact transcript text preserves the quotation verbatim and stores its word IDs and precise time range when those words can be matched. AI-generated excerpts are visibly marked as unverified. **Open in Source Project** opens the canonical project in its own window and navigates to the exact segment; editing or deleting a Matrix node never changes the source project.
+You can create a Matrix from the home screen or from inside a project. Matrices are saved as workspace documents. There are two types:
 
-Matrix project references use stable project IDs. Closed projects are indexed by lightweight metadata only; source media, transcription, proxies, and AI providers are not initialized. If a project is missing, saved node snapshots remain readable and the dependency is reported explicitly.
+- **Project-only Matrix** — visible inside the project it belongs to.
+- **Cross-project Matrix** — can work with selected projects or with all current and future projects in the workspace.
 
-A Matrix can also hold evidence files independently of project source media. Use **Files** or drag files from the operating system onto the Canvas to add text, images, PDFs, video, or audio. Each file can remain an external reference (recommended for large recordings) or become an explicit managed copy under workspace Matrix storage. File nodes use the same labels, colors, tags, notes, resizing, and connection system as project-derived evidence. Preview supports selectable text, image viewing, PDF page navigation, and native video/audio controls; creating an excerpt preserves its attachment ID plus text offsets or PDF page provenance. Adding video or audio here never imports it as project source media and never starts transcription.
+You can open the same Matrix in its own window or inside a project. Add timeline selections, entire segments, notes, source links, Research Chat answers, Research Cases, excerpts from case chats, evidence artifacts or calendar events. If there is only one Matrix, **Add to Evidence Matrix** adds the material directly. Otherwise, claimspan lets you choose a Matrix or create one without leaving the project.
 
-Missing external files remain visible and can be located again. Originals are never modified. Managed copies live outside disposable caches under `<workspace>/.claimspan/matrix-attachments/`; removing one requires confirmation and does not touch its original source file. Before an attachment is added, relocated, or removed, the current Canvas draft is persisted so the main-process file operation cannot replace unsaved nodes, links, regions, or timelines with an older revision.
+The Canvas gives you a place to arrange and resize evidence nodes, connect them using different relationship types, create visual regions and work with several independent historical timelines. You can select multiple items, zoom, pan, undo and redo. The Canvas also remembers your viewport.
+
+If you select text from a transcript, claimspan keeps the exact quotation and stores its word IDs and precise time range whenever the words can be matched. AI-generated excerpts are marked as unverified. Use **Open in Source Project** to open the original project in its own window and jump to the relevant segment. Editing or deleting a Matrix node does not change the source project.
+
+You don't need to keep all your projects open to work with them in a Matrix. Projects are referenced by stable IDs, and claimspan reads only lightweight metadata from closed projects. It does not open their media, initialise transcription, generate proxies or start AI providers. If a project is missing, you can still read the saved evidence snapshots. claimspan will tell you which dependency is missing.
+
+#### Adding files to a Matrix
+
+You can also use a Matrix to organise files that aren't part of a recording or project. Use **Files** or drag a text file, image, PDF, video or audio file onto the Canvas.
+
+Choose whether to keep a reference to the original file or let claimspan manage a separate copy. I recommend references for large recordings if you don't need an extra copy. File nodes work like other evidence nodes: you can add labels, colours, tags and notes, resize them and connect them to other evidence.
+
+You can preview images, select text, navigate PDF pages and play video or audio. Excerpts retain the attachment ID and the original text offsets or PDF page information. Adding a recording to a Matrix does not import it as project source media or start transcription.
+
+If you move an externally referenced file, its node stays visible and you can locate the file again. claimspan never modifies the original. Managed copies are stored in `<workspace>/.claimspan/matrix-attachments/`, outside the disposable cache. Removing a managed copy requires confirmation and leaves the original alone.
+
+The current Canvas draft is saved before adding, relocating or removing an attachment, so a file operation cannot overwrite unsaved nodes, connections, regions or timelines with an older revision.
 
 ## Research Chat and providers
 
-Supported modes:
+Research Chat is optional. You can work without a provider, use AI locally or connect to a service you already use.
+
+Currently supported:
 
 - None
 - Local AI (Ollama)
@@ -54,30 +85,34 @@ Supported modes:
 - OpenAI API
 - Anthropic API
 - Gemini API
-- OpenAI-compatible API (Ollama, LM Studio, llama.cpp server, vLLM, LocalAI, and compatible endpoints)
+- OpenAI-compatible API (Ollama, LM Studio, llama.cpp server, vLLM, LocalAI and other compatible endpoints)
 
-Global **Settings → Research Chat providers** detects local CLIs, configures safe base URLs/models, loads models where supported, and tests connections. Local AI can download a model once Ollama is installed. The Ollama and LM Studio connection presets also prefill the generic OpenAI-compatible base URL.
+Open **Settings → Research Chat providers** to configure providers, detect installed CLIs, set base URLs and models, load models where supported and test connections. If Ollama is installed, claimspan can download a local model for you. The Ollama and LM Studio presets also fill in the base URL for the generic OpenAI-compatible provider.
 
-The project chooses one provider for all of its segment chats. It can be changed from any Research Chat panel, and the change applies throughout that project. Changing provider preserves every segment's canonical history. A new provider receives structured segment context, notes, sources, connected segments, project instructions, and chronological saved chat history.
+Each project uses one provider for all its segment chats. You can change it from any Research Chat panel without losing your conversations. The new provider receives the segment context, notes, sources, connected segments, project instructions and saved conversation history in chronological order.
 
 ### CLI versus direct API
 
-- **Codex CLI** uses the locally installed `codex` command and the user's existing CLI authentication. It is separate from OpenAI API billing/authentication.
-- **Claude Code CLI** uses the locally installed `claude` command and its existing authentication. It is separate from Anthropic API credentials.
-- **OpenAI, Anthropic, and Gemini APIs** use the user's own API account and may incur provider charges.
-- **OpenAI-compatible** accepts an editable endpoint, optional key, and model, so a local server can run without cloud access.
+- **Codex CLI** uses your installed `codex` command and existing CLI authentication. This is separate from OpenAI API authentication and billing.
+- **Claude Code CLI** works with your installed `claude` command and its existing authentication, independently of Anthropic API credentials.
+- **OpenAI, Anthropic and Gemini APIs** require your own API account and may incur charges.
+- **OpenAI-compatible API** lets you specify the endpoint, model and an optional API key. You can use it with a local server without cloud access.
 
-claimspan never logs a user into a provider, never embeds developer credentials, and never assumes a ChatGPT or Claude subscription grants API access.
+If you want to use an external provider, you will need your own account or API credentials, depending on how you connect. Keep in mind that a ChatGPT or Claude subscription does not automatically include API access.
+
+I don't provide API keys with claimspan, and the application does not log you into provider accounts.
 
 ## Credentials
 
-API keys are stored outside workspaces in Electron application data as values encrypted by Electron `safeStorage`, which delegates to the OS keyring. On Linux, claimspan refuses Electron's insecure `basic_text` fallback. If GNOME Keyring/KWallet is unavailable, saving a key fails explicitly; the key is not written as plaintext.
+API keys are kept outside the workspace in Electron's application data. They are encrypted using Electron's `safeStorage`, which relies on the operating system's keyring.
 
-Secrets never enter `project.json`, segment files, chat files, summaries, logs, or `.claimspan` archives. Projects contain only safe values such as provider ID, base URL, and model.
+On Linux, claimspan does not allow Electron's insecure `basic_text` fallback. If GNOME Keyring or KWallet is unavailable, you will get an error when saving a key rather than having it stored as plain text.
+
+Keys and other stored credentials are not included in `project.json`, segment files, chats, summaries, logs or `.claimspan` archives. Projects keep non-secret provider settings such as the provider ID, base URL and model.
 
 ## Canonical chat history and native sessions
 
-Each segment stores provider-neutral history:
+I didn't want your research to depend on a particular AI provider or its local session files. claimspan therefore keeps its own provider-independent conversation history for each segment:
 
 ```text
 segments/SEG-0001/conversation/
@@ -87,13 +122,15 @@ segments/SEG-0001/conversation/
 └── conversation.md
 ```
 
-Every message records role, content, timestamp, provider, optional model, and optional provider message ID. `provider.json` may keep a native Codex or Claude session ID as secondary metadata. When resumable, the adapter resumes it; otherwise it creates a new native session from claimspan's saved context/history. A project never depends on `~/.codex`, Claude state, or any provider database remaining available.
+Each message stores its role, content, timestamp and provider, along with the model and provider message ID if available. `provider.json` can also keep a native Codex or Claude session ID.
 
-Older `codex.json`, `codex-conversation.jsonl`, and `codex-log.jsonl` data is migrated non-destructively on open. The original files remain, native thread IDs are retained, and new provider-neutral files become authoritative.
+claimspan resumes that session when possible. If it cannot, it creates a new native session using the saved context and conversation history. Your project doesn't depend on `~/.codex`, Claude's local state or a provider database being available.
+
+When you open an older project, data from `codex.json`, `codex-conversation.jsonl` and `codex-log.jsonl` is migrated into the new format. The original files and native thread IDs are retained, but claimspan uses the new provider-independent files as its main history.
 
 ## Working project format
 
-An active project remains a readable directory, not a monolithic archive:
+An active project is a directory of readable files rather than one large archive. You can see how the research is organised on disk:
 
 ```text
 project-slug/
@@ -124,61 +161,93 @@ project-slug/
 └── .trash/
 ```
 
-Research-state writes use collision-free temporary files, fsync, and atomic rename. Source media may be referenced or copied. `source.json` stores media type, container, stream metadata, duration, size, playback state, and a sampled SHA-256 fingerprint (first/last MiB plus file size), avoiding a full multi-gigabyte hash on every open. Locate Source Media compares identity and warns before accepting a clear mismatch.
+Research data is saved using uniquely named temporary files, `fsync` and atomic renaming. You can reference a source recording or copy it into the project. `source.json` stores its media type, container, stream metadata, duration, size, playback state and a sampled SHA-256 fingerprint.
 
-The original source is immutable and authoritative for timestamps, transcription, segments, and clip export. Playback mode defaults to **Auto**: claimspan plays the original when it is suitable and may build a profile-v2 MP4 proxy using H.264 video capped at 854×480 without upscaling and AAC stereo audio at 96 kb/s. Audio-only inputs use AAC in MP4. **Original** and **Proxy** can be selected explicitly. Legacy profile-v1 WebM proxies are detected and safely regenerated. A failed rebuild retains an already valid proxy and always retains the original. Proxies, waveforms, thumbnails, media indexes, and temporary files are rebuildable cache; clearing them never removes the original media or research data. Fingerprint changes invalidate these derivatives rather than silently reusing stale files.
+The fingerprint uses the first and last MiB of the recording and its file size, so claimspan doesn't have to hash a multi-gigabyte file every time you open a project. If you move a recording, **Locate source file** compares its identity and warns you before accepting a clear mismatch.
 
-Waveforms are generated as streaming overview/medium/detail levels instead of decoding the entire source into RAM; the timeline draws only the visible viewport at the resolution appropriate to its zoom. Video thumbnails are requested lazily for the visible range and reused from cache. Audio-only projects use the audio player and waveform directly; claimspan does not generate a fake video stream.
+### Original media, proxies and cache
+
+The original recording is never modified. It is the reference for timestamps, transcription, segments and exported clips.
+
+Playback defaults to **Auto**. claimspan plays the original when suitable and can generate a smaller MP4 proxy when needed. The current proxy profile (v2) uses H.264 video up to 854×480 without upscaling and AAC stereo audio at 96 kb/s. Audio-only proxies use AAC in an MP4 container. You can also choose **Original** or **Proxy** yourself.
+
+The point of a proxy is to make working with recordings easier without wasting storage on another high-resolution copy. When you export a clip, claimspan still uses the original recording. Older profile-v1 WebM proxies are detected and regenerated when needed. If a rebuild fails, an existing valid proxy and the original file are kept.
+
+Proxies, waveforms, thumbnails, media indexes and temporary files are rebuildable cache. Clearing them does not remove original media or research data. If a source fingerprint changes, claimspan invalidates its old derived files rather than continuing to use them.
+
+Waveforms are generated in streaming overview, medium and detail levels rather than decoding the entire recording into RAM. The timeline draws only the visible area at the resolution needed for the current zoom. Video thumbnails are generated for the visible range as needed and reused from cache. Audio-only projects use an audio player and waveform without generating a fake video stream.
 
 ## `.claimspan` transfer archives
 
-A `.claimspan` file is a ZIP-compatible transfer package, never the live project. It contains versioned `manifest.json` (`format: claimspan`, `formatVersion: 1`) and a `project/` tree with machine-specific paths rewritten.
+A `.claimspan` file is how you transfer a project, not how you work on it. It is a ZIP-compatible archive with a versioned `manifest.json` (`format: claimspan`, `formatVersion: 1`) and a `project/` directory. Machine-specific paths are rewritten during export.
 
-**Research Project** is the small default: metadata, timeline/UI state, taxonomy, transcript/word timestamps, segments, notes, retained voice recordings, links, safe provider metadata, complete Research Chat history, and selected attached sources/clips. It excludes the original source media; after import the project opens normally and offers **Locate source file**.
+There are two export options:
 
-**Portable Project** includes all research data plus the original source media, making the import self-contained. It can be many gigabytes, so the dialog estimates its size first.
+- **Research Project** — the smaller, default option. It includes metadata, timeline and interface state, taxonomy, transcript and word timestamps, segments, notes, retained voice recordings, links, non-secret provider settings, full Research Chat history and selected attached sources and clips. It does not include the original recording. After importing it, use **Locate source file** to reconnect the media.
+- **Portable Project** — includes the research data and the original recording, so you can open it on another computer without having to find the source file separately. It can take up several gigabytes, which is why the export dialog estimates the size first.
 
-Both modes exclude credentials, authentication state, logs, runtime environments, Whisper models, node modules, proxies, thumbnails, waveforms, temporary files, and other rebuildable caches. Export writes `<name>.claimspan.partial`, streams progress, supports cancellation, validates the finished archive, and only then atomically renames it.
+Neither option includes credentials, authentication state, logs, runtime environments, Whisper models, node modules, proxies, thumbnails, waveforms, temporary files or other rebuildable caches.
+
+While exporting, claimspan writes to `<name>.claimspan.partial`, shows progress and allows cancellation. It validates the completed archive before atomically renaming it to the final filename.
+
+When you import a project, claimspan validates its manifest and paths, shows a preview and extracts it into your current workspace as a normal directory. You never work directly inside the archive. If a project with the same stable ID exists, choose **Open existing** or **Import as copy**. A copy receives a new UUID. If the archive uses a newer unsupported `formatVersion`, claimspan asks you to update instead of attempting an unsafe migration.
 
 ### `.claimspan-matrix` bundles
 
-A workspace Matrix exports as a versioned `.claimspan-matrix` ZIP bundle containing `manifest.json`, scrubbed `matrix.json`, managed attachments, and validated nested `.claimspan` dependencies. Research-only mode includes managed Matrix files and project research data while declaring external file references and unavailable dependencies. Portable mode includes every referenced project's original media and clips; external Matrix files are copied only after explicit size-aware confirmation. Portable export is blocked while any required project or attachment is unavailable. Estimates and missing-dependency warnings appear before export.
+If your research spans several projects, export the Evidence Matrix rather than moving each project separately. A `.claimspan-matrix` file is a versioned ZIP bundle containing `manifest.json`, cleaned `matrix.json` metadata, managed attachments and validated nested `.claimspan` projects.
 
-Import verifies entry allowlists, sizes, attachments, nested archives, and SHA-256 checksums before writing workspace data. Matching stable project IDs can reconnect to existing projects, or every project can be imported as an independent copy; in copy mode all Matrix references are remapped to the new IDs. Bundled attachments are restored as managed copies; intentionally omitted external references remain explicit missing dependencies. Exported Matrix metadata omits workspace paths, secret-like fields, and absolute local source paths. Exporting an individual `.claimspan` project warns when it participates in workspace Matrices, because only `.claimspan-matrix` preserves that dependency graph.
+Research-only export includes managed Matrix files and project research data. External file references and unavailable dependencies are recorded without pretending the missing files are included.
 
-Import validates the manifest and paths, shows a preview, extracts into the current workspace as a normal project directory, and never works directly inside the archive. Matching stable project IDs offer **Open existing** or **Import as copy**; a copy gets a new UUID. A newer unsupported `formatVersion` is rejected with an update message rather than guessed or destructively migrated.
+Portable export includes the original media and clips from every referenced project. External Matrix attachments are copied only after you confirm their size. If a required project or attachment is missing, claimspan blocks portable export. You can see estimates and missing dependencies before starting.
+
+On import, claimspan checks allowed entries, sizes, attachments, nested archives and SHA-256 checksums before writing workspace data. You can reconnect matching projects using their stable IDs or import independent copies. In copy mode, the Matrix references are updated to the new project IDs. Bundled attachments are restored as managed copies; deliberately omitted external references are still marked as missing dependencies.
+
+Exported Matrix metadata excludes workspace paths, secret-like fields and absolute local source paths. If you export an individual `.claimspan` project that is used in workspace Matrices, claimspan warns you that only a `.claimspan-matrix` bundle preserves the whole dependency graph.
 
 ## Local transcription
 
-Use **Setup / update local transcription** in Settings to create an isolated faster-whisper runtime under `<workspace>/.claimspan/runtime/transcription/`. Ubuntu uses the system `python3-venv` package. Windows installs a managed Python runtime through the included bootstrap tool. CUDA 12 cuBLAS/cuDNN libraries are installed inside that environment when requested; Auto falls back to CPU/int8. Models download on first use. Timeline transcription works for video and audio. SRT/VTT and embedded-subtitle import live under **Advanced** and work without Python.
+Open Settings and select **Setup / update local transcription**. claimspan creates an isolated faster-whisper environment under `<workspace>/.claimspan/runtime/transcription/`.
 
-The microphone beside existing segment Notes records a local voice note. Stop sends it to the shared faster-whisper runtime using a low-latency dictation profile and inserts the transcript at the current caret or selection. Cancel discards it. Settings controls recording retention: **Never**, **Ask**, or **Always**. Retained recordings are stored under `segments/<id>/notes/audio/` and are included in `.claimspan` transfers; transient recordings remain in cache and are removed after transcription or cancellation.
+On Ubuntu, you need the system `python3-venv` package. If you don't have it, run:
+
+```bash
+sudo apt install python3-venv
+```
+
+On Windows, claimspan installs a managed Python runtime using the included bootstrap tool. Models download on first use. If you request NVIDIA acceleration, CUDA 12 cuBLAS and cuDNN libraries are installed inside the isolated environment. **Auto** falls back to CPU with int8 when needed.
+
+You can transcribe both video and audio. If you already have SRT or VTT subtitles, or the recording contains embedded subtitles, import them under **Advanced**. You don't need Python for that.
+
+### Voice notes
+
+Use the microphone beside a segment's Notes to dictate instead of typing. Stop the recording to send it through the same local faster-whisper runtime using a low-latency dictation profile. The resulting text is inserted at your cursor or replaces the selection. Cancel discards the recording.
+
+In Settings, choose whether to retain recordings: **Never**, **Ask** or **Always**. Retained voice notes are saved under `segments/<id>/notes/audio/` and included in `.claimspan` transfers. Temporary recordings stay in cache and are removed after transcription or cancellation.
 
 ## Diagnostics and common issues
 
-Settings reports bundled FFmpeg/ffprobe, Python/runtime, CUDA, workspace, Codex CLI, Claude Code CLI, and safe provider configuration. Connection/model checks never display keys.
+Settings shows the status of bundled FFmpeg and ffprobe, the Python runtime, CUDA, the workspace, Codex CLI, Claude Code CLI and non-secret provider configuration. Connection and model checks do not display API keys.
 
-- CLI missing: set its executable path; all non-AI research remains available.
-- Key cannot be saved: unlock/configure the Linux keyring; claimspan refuses plaintext fallback.
-- Local OpenAI-compatible server unavailable: start it, verify the base URL, and use **Test connection**.
-- Referenced source media moved: use **Locate source file**; timestamps and research remain intact.
-- Playback struggles but analysis is correct: choose **Auto** or **Proxy**, then rebuild the proxy. Export still reads the original.
-- Cache uses too much space: use Settings → Source Media to inspect, clear, rebuild, or open the cache directory. Clearing cache is non-destructive.
-- CUDA unavailable: choose Auto/CPU; CPU transcription is slower but supported.
-- Package launch issue: prefer the `.deb`; the `.tar.gz` is the FUSE-free portable fallback.
+- **CLI not found:** set the path to its executable. You can still use all non-AI research tools.
+- **API key won't save:** check that your Linux keyring is configured and unlocked. claimspan will not save the key as plain text.
+- **Local OpenAI-compatible server won't connect:** make sure it is running, check its base URL and select **Test connection**.
+- **Moved a source recording:** use **Locate source file**. Your timestamps and research are retained.
+- **Playback is slow:** try **Auto** or **Proxy** and rebuild the proxy if needed. Exported clips still use the original.
+- **Cache takes up too much space:** go to **Settings → Source Media** to inspect, clear or rebuild the cache, or open its directory. Clearing it does not delete your research or original recordings.
+- **CUDA unavailable:** use Auto or CPU transcription. It may be slower, but it works without a supported GPU.
+- **Linux package won't launch:** try the `.deb` first. The portable `.tar.gz` is the alternative that does not require FUSE.
 
 ## Current limitations
 
-- Cloud adapters currently return a completed response rather than token-by-token streaming. Codex CLI emits progress messages; all providers support a normalized running/cancel UI through `AbortController`/process termination.
-- Native session resume depends on the installed CLI version and local provider state. Canonical claimspan history remains usable when resume fails.
-- Archive format version 1 has validation and path-safety checks but no per-file checksum index yet.
+- Cloud API adapters currently return the finished response rather than streaming it token by token. Codex CLI reports progress. All providers have a consistent running/cancel interface using `AbortController` or process termination.
+- Resuming a native CLI session depends on the installed CLI version and its local state. Your saved claimspan conversation remains usable if session resume fails.
+- Project archive format version 1 includes validation and path-safety checks, but does not yet have a per-file checksum index.
 
 ## Build from source (developers)
 
-These commands are for development and release engineering, not for installing
-the downloaded application. Run them from the root of a cloned claimspan
-repository. Requirements: Node.js 22.12 or newer, npm, and the native build tools
-needed by the controlled FFmpeg recipe.
+If you just want to use claimspan, download a ready-made package from Releases. The commands below are for development and building from source.
+
+You will need Node.js 22.12 or newer, npm and the native build tools required by the bundled FFmpeg build recipe. Run the following from the root of your cloned repository:
 
 ```bash
 npm ci
@@ -186,7 +255,7 @@ npm run build:third-party
 npm run dev
 ```
 
-Verification and Linux production packages:
+To verify and build Linux release packages:
 
 ```bash
 npm run typecheck
@@ -194,47 +263,38 @@ npm run build
 npm run dist
 ```
 
-`npm run dist` creates Debian and FUSE-free `.tar.gz` Linux x64 artifacts under
-`release/`. AppImage output is disabled until its provenance and notice workflow
-is independently verified.
+`npm run dist` creates Linux x64 Debian packages and FUSE-free `.tar.gz` archives under `release/`. AppImage builds are currently disabled until their provenance and license-notice workflow have been independently verified.
 
 ## Development layout
 
-- `electron/ai.ts` — provider interface/adapters, context reconstruction, concurrency, cancellation.
-- `electron/conversation.ts` — canonical chat storage and legacy Codex migration.
-- `electron/credentials.ts` — OS-keyring-backed secret persistence.
-- `electron/projectArchive.ts` — `.claimspan` plan, export, validation, preview, and import.
-- `electron/matrixArchive.ts` — dependency-aware `.claimspan-matrix` estimation, export, validation, and import.
+- `electron/ai.ts` — provider interfaces and adapters, context reconstruction, concurrency and cancellation.
+- `electron/conversation.ts` — canonical chat storage and migration of older Codex histories.
+- `electron/credentials.ts` — credential storage backed by the OS keyring.
+- `electron/projectArchive.ts` — `.claimspan` planning, export, validation, preview and import.
+- `electron/matrixArchive.ts` — `.claimspan-matrix` size estimation, export, validation, import and dependency handling.
 - `electron/storage.ts` — working project model and atomic writes.
-- `electron/media.ts` / `transcription.ts` — stream inspection, original/proxy playback, cache, waveform, clips, subtitles, faster-whisper, and voice dictation.
+- `electron/media.ts` / `transcription.ts` — media inspection, original/proxy playback, cache, waveform, clips, subtitles, faster-whisper and voice dictation.
 - `electron/main.ts` / `preload.ts` — secure Electron boundary and typed IPC.
-- `src/components/` — timeline, Inspector, provider-neutral Research Chat, workspace Evidence Matrix, settings, and import/export UI.
+- `src/components/` — timeline, Inspector, Research Chat, workspace Evidence Matrix, settings and import/export interface.
 
-See [ARCHITECTURE.md](../ARCHITECTURE.md) for the application boundaries, persistence model, media pipeline, and archive format.
+For more information about application boundaries, persistence, the media pipeline and archive formats, see [ARCHITECTURE.md](../ARCHITECTURE.md).
 
-## Controlled media toolchain and notices
+## Media tools and third-party notices
 
-`third_party/ffmpeg/build-linux-x64.sh` and `build-windows-x64.sh` use
-checksum-pinned official sources for FFmpeg 9.0.2, x264, libvpx 1.17.0, libopus
-1.6.1, zlib 1.3.2, and the build-only NASM 3.02 assembler. They build native
-Linux or Windows x64 `ffmpeg`/`ffprobe` with GPL enabled solely for the x264
-H.264 encoder; nonfree, version-3-only, x265, and libfdk-aac options remain
-forbidden. Every application package contains only the tools for its own
-platform and the applicable GPL notices. Release source archives preserve the
-corresponding controlled build inputs, recipes, and checksums. H.264 may also
-be subject to patent rules in some jurisdictions; GPL source compliance is not
-patent clearance. The controlled release builds currently use the predictable
-software `libx264` path and require no GPU; NVENC, Quick Sync, and VAAPI are not
-enabled until each path can pass native Linux and Windows timestamp, fallback,
-and licensing checks. The Linux source bundle also keeps this build separate
-from Electron's Chromium `libffmpeg.so` and contains the exact Chromium FFmpeg
-fork, configuration, and Electron build inputs for that library.
+FFmpeg and ffprobe are bundled with claimspan. I use controlled builds from checksum-pinned official sources rather than depending on whichever version happens to be installed on a user's computer.
 
-claimspan creates the Python transcription environment in the selected workspace
-when you request setup. It is pinned to faster-whisper 1.2.1 and is not part of
-the desktop package. Models, CUDA wheels, provider CLIs, credentials, caches,
-projects, and user media are likewise not bundled.
+The build scripts are `third_party/ffmpeg/build-linux-x64.sh` and `third_party/ffmpeg/build-windows-x64.sh`. They use FFmpeg 9.0.2, x264, libvpx 1.17.0, libopus 1.6.1, zlib 1.3.2 and NASM 3.02 (build-time assembler only).
+
+The native Linux and Windows x64 builds enable GPL for the libx264 H.264 encoder. Nonfree, version-3-only, x265 and libfdk-aac options are excluded. Each application package contains the media tools for its platform and the applicable GPL notices. The release source archives include the corresponding build inputs, recipes and checksums. H.264 may also be subject to patent rules in some jurisdictions; GPL source compliance does not establish patent clearance.
+
+The current release uses the software libx264 encoder and does not require a GPU. NVENC, Quick Sync and VAAPI are not enabled until each can pass the native Linux and Windows timestamp, fallback and licensing checks.
+
+Electron's Chromium `libffmpeg.so` is separate from these command-line tools. The Linux source bundle keeps the two builds separate and includes the exact Chromium FFmpeg fork, configuration and Electron build inputs for that library.
+
+The Python transcription environment is created in the selected workspace when you request setup. It uses faster-whisper 1.2.1 and is not included in the desktop package. Models, CUDA wheels, provider CLIs, credentials, caches, projects and user media are not bundled either.
+
+See [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for the corresponding third-party licenses and source information.
 
 ## Source verification
 
-`npm run typecheck` checks both renderer and Electron processes. `npm run build` creates the production renderer and Electron bundles; platform installers use the corresponding `dist` script from `package.json`.
+`npm run typecheck` checks the renderer and Electron processes. `npm run build` creates their production bundles. Platform installers are built using the corresponding `dist` script in `package.json`.
