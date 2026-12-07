@@ -27,7 +27,7 @@ Unsigned builds may trigger a Windows SmartScreen warning. Check the published S
 
 ### Linux x64 distro support builds
 
-Download a package and its SHA-256 manifest from the completed [Linux packaging run](https://github.com/Myszyniak/claimspan/actions/workflows/ci.yml?query=branch%3Afeat%2Flinux-distro-support). The run includes the Ubuntu 22.04 installation and media check and the ABI report for each package. The bundled media tools target glibc 2.35.
+Download a package and its SHA-256 manifest from the completed [Linux packaging run](https://github.com/Myszyniak/claimspan/actions/workflows/ci.yml?query=branch%3Amain). The run includes the Ubuntu 22.04 installation and media check and the ABI report for each package. The bundled media tools target glibc 2.35.
 
 | Package | Install from the download directory |
 | --- | --- |

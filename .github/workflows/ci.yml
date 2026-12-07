@@ -2,7 +2,7 @@ name: Source verification
 
 on:
   push:
-    branches: [main, feat/linux-distro-support]
+    branches: [main]
   pull_request:
     branches: [main]
 
