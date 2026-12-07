@@ -15,34 +15,25 @@ Your projects are stored locally. Optional external AI integrations send the con
 
 ## Download and install
 
-Get the latest available build from [GitHub Releases](https://github.com/Myszyniak/claimspan/releases).
-
 ### Windows (x64)
 
 Windows 10 22H2 or newer.
 
-Download the `-setup.exe` installer and run it. A portable executable is also available for builds that include one.
+[Windows installer](https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/claimspan-windows-0.6.31-x64-setup.exe) · [Windows portable](https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/claimspan-windows-0.6.31-x64-portable.exe)
 
-Unsigned builds may trigger a Windows SmartScreen warning. Check the published SHA-256 checksum before running the file.
+Unsigned builds may trigger a Windows SmartScreen warning. Check the [published SHA-256 checksum](https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/SHA256SUMS.0.6.31) before running the file.
 
-### Linux x64 distro support builds
+### Linux (x64)
 
-Download a package and its Linux SHA-256 manifest from [GitHub Releases](https://github.com/Myszyniak/claimspan/releases/latest). The [Linux packaging run](https://github.com/Myszyniak/claimspan/actions/workflows/ci.yml?query=branch%3Amain) includes the Ubuntu 22.04 installation and media check and the ABI report for each package. The bundled media tools target glibc 2.35.
+- [Ubuntu][ubuntu-download] · [Debian][ubuntu-download] · [Linux Mint][ubuntu-download]
+- [Fedora][fedora-download] · [openSUSE Leap][fedora-download] · [openSUSE Tumbleweed][fedora-download]
+- [Arch Linux][arch-download] · [CachyOS][arch-download]
 
-| Package | Install from the download directory |
-| --- | --- |
-| DEB | `sudo apt install ./claimspan-0.6.31-1-amd64.deb` |
-| RPM on Fedora | `sudo dnf install ./claimspan-0.6.31-1.x86_64.rpm` |
-| RPM on openSUSE | `sudo zypper install ./claimspan-0.6.31-1.x86_64.rpm` |
-| pacman | `sudo pacman -U ./claimspan-0.6.31-1-x86_64.pkg.tar.zst` |
+[Linux portable](https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/claimspan-0.6.31-linux-x64-portable.tar.gz) · [Linux installation guide](docs/GUIDE.md#linux-installation)
 
-Verify the SHA-256 of the local RPM before accepting Zypper's unsigned package prompt. The native packages add claimspan to the application menu.
-
-Native installation and loader checks passed on Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, Fedora 45, openSUSE Tumbleweed and Leap 16.1, Arch Linux and CachyOS. These checks cover installation, bundled media tools and library resolution. The portable launcher reports missing libraries and names the native package to install.
-
-For CachyOS, download **`claimspan-0.6.31-linux-x64-portable.tar.gz`** from the release assets. Extract it in your file manager, open the extracted folder and double-click **claimspan**. You can move the entire folder and start it the same way. Start the native package if the portable launcher reports a sandbox restriction.
-
-Video import, proxy generation and clip export use the bundled FFmpeg and ffprobe. Local transcription setup is available under **Settings → Setup / update local transcription**. APT recommends `python3-venv` for the system Python path. Fedora's RPM installs `python3-onnxruntime` for system Python 3.15. If a compatible system venv is unavailable, setup downloads pinned CPython 3.12.15. The first transcription downloads the selected model. NVIDIA acceleration has a separate setup button.
+[ubuntu-download]: https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/claimspan-0.6.31-1-amd64.deb
+[fedora-download]: https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/claimspan-0.6.31-1.x86_64.rpm
+[arch-download]: https://github.com/Myszyniak/claimspan/releases/download/v0.6.31/claimspan-0.6.31-1-x86_64.pkg.tar.zst
 
 ## Documentation
 
