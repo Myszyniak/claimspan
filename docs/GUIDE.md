@@ -2,6 +2,28 @@
 
 If you haven't installed claimspan yet, see the [README](../README.md) for downloads, installation instructions and supported platforms.
 
+## Linux installation
+
+Run the command for your package from the download directory.
+
+```bash
+# Ubuntu, Debian, Linux Mint
+sudo apt install ./claimspan-0.6.31-1-amd64.deb
+
+# Fedora
+sudo dnf install ./claimspan-0.6.31-1.x86_64.rpm
+
+# openSUSE
+sudo zypper install ./claimspan-0.6.31-1.x86_64.rpm
+
+# Arch Linux, CachyOS
+sudo pacman -U ./claimspan-0.6.31-1-x86_64.pkg.tar.zst
+```
+
+Compare the local RPM with the published SHA-256 before accepting Zypper's unsigned package prompt. Open claimspan from the application menu after installation.
+
+For portable use, extract `claimspan-0.6.31-linux-x64-portable.tar.gz` and double-click **claimspan** inside the extracted folder. Keep the launcher and the `app` folder together when moving them.
+
 ## Research workflow
 
 Start by choosing a workspace and creating a project. Import a video or an audio recording, generate a transcript locally or import subtitles if you already have them.
@@ -206,15 +228,17 @@ Exported Matrix metadata excludes workspace paths, secret-like fields and absolu
 
 ## Local transcription
 
-Open Settings and select **Setup / update local transcription**. claimspan creates an isolated faster-whisper environment under `<workspace>/.claimspan/runtime/transcription/`.
+Open Settings and select **Setup / update local transcription**. claimspan creates a faster-whisper environment under `<workspace>/.claimspan/runtime/transcription/`.
 
-On Ubuntu, you need the system `python3-venv` package. If you don't have it, run:
+For the system Python path on Ubuntu, install `python3-venv` if APT omitted the recommended package.
 
 ```bash
 sudo apt install python3-venv
 ```
 
 On Windows, claimspan installs a managed Python runtime using the included bootstrap tool. Models download on first use. If you request NVIDIA acceleration, CUDA 12 cuBLAS and cuDNN libraries are installed inside the isolated environment. **Auto** falls back to CPU with int8 when needed.
+
+On Linux, claimspan prefers an isolated venv with system Python 3.10 through 3.14. APT recommends `python3-venv`. Fedora with system Python 3.15 uses the distro's RPM-managed ONNX Runtime. When a compatible venv is unavailable, claimspan downloads pinned CPython 3.12.15 through the bundled uv bootstrap. The separate Linux NVIDIA setup installs cuBLAS, cuDNN and NVRTC in the workspace runtime.
 
 You can transcribe both video and audio. If you already have SRT or VTT subtitles, or the recording contains embedded subtitles, import them under **Advanced**. You don't need Python for that.
 
@@ -235,7 +259,7 @@ Settings shows the status of bundled FFmpeg and ffprobe, the Python runtime, CUD
 - **Playback is slow:** try **Auto** or **Proxy** and rebuild the proxy if needed. Exported clips still use the original.
 - **Cache takes up too much space:** go to **Settings → Source Media** to inspect, clear or rebuild the cache, or open its directory. Clearing it does not delete your research or original recordings.
 - **CUDA unavailable:** use Auto or CPU transcription. It may be slower, but it works without a supported GPU.
-- **Linux package won't launch:** try the `.deb` first. The portable `.tar.gz` is the alternative that does not require FUSE.
+- **Portable launcher reports a sandbox or loader error.** Use the distro's native package and check the log path shown in the dialog.
 
 ## Current limitations
 
@@ -259,11 +283,12 @@ To verify and build Linux release packages:
 
 ```bash
 npm run typecheck
-npm run build
+npm test
 npm run dist
+npm run third-party:source
 ```
 
-`npm run dist` creates Linux x64 Debian packages and FUSE-free `.tar.gz` archives under `release/`. AppImage builds are currently disabled until their provenance and license-notice workflow have been independently verified.
+`npm run dist` verifies the pinned media tools and uv bootstrap, builds the application and creates DEB, RPM, pacman and portable tar.gz files under `release/`. On a build machine with binutils, rpm2cpio, cpio and zstd, run `bash scripts/check-linux-artifacts.sh release` to verify the unpacked ELFs and checksums from each file. The pinned Ubuntu 22.04 recipe for rebuilding FFmpeg is `third_party/ffmpeg/build-linux-x64-container.sh`.
 
 ## Development layout
 

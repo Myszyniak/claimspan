@@ -10,9 +10,9 @@ const target = process.platform + '-' + process.arch;
 const mediaTargets = JSON.parse(await fs.readFile(path.join(root, 'src/shared/mediaTargets.json'), 'utf8'));
 const pinned = {
   'linux-x64': {
-    archive: 'f6ffaa16d09b8807a002ffc1bf7885b38cb0ff416a100f5853ceef1dbf2fe362',
-    ffmpeg: 'beaa9af50d6d23e79bfac586957f788d1c7ca4f5dc8dc54f09321ad37075524b',
-    ffprobe: '1d80f1db000a0339099c7903364ef83b411a29d563d84bbdcd262b18f7f082f3',
+    archive: '4fa977a98dd7460df21e8c52c9bf221a924037b965489b9b5b280cea912bb42a',
+    ffmpeg: 'd2e3303cafaecbf8a2411381b2871f6c150cd5ca06f3050aaff165e603081fd5',
+    ffprobe: '58328c3c084cafc204422ad71ca209c72a43d9abee3814182ff438cd53517659',
   },
   'win32-x64': {
     archive: '2eef514a1e85a61fb4f778ef2a2b59ec746c69512553b488bb61d2ef7bb62635',
@@ -32,10 +32,11 @@ async function verify(file, expected) {
 const media = mediaTargets[target];
 const archive = path.join(root, 'third_party/ffmpeg/ci', target + '.tar.xz');
 const tools = ['ffmpeg', 'ffprobe'];
+const metadata = process.platform === 'linux' ? ['BUILD_INFO.txt', 'SHA256SUMS'] : [];
 await verify(archive, pinned.archive);
 const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'claimspan-ci-ffmpeg-'));
 try {
-  execFileSync('tar', ['-xf', archive, '-C', staging, '--', ...tools.map(tool => media[tool])], { stdio: 'inherit' });
+  execFileSync('tar', ['-xf', archive, '-C', staging, '--', ...tools.map(tool => media[tool]), ...metadata], { stdio: 'inherit' });
   for (const tool of tools) await verify(path.join(staging, media[tool]), pinned[tool]);
 
   const destination = path.join(root, media.directory);
@@ -45,6 +46,7 @@ try {
     await fs.copyFile(path.join(staging, media[tool]), installed);
     if (process.platform !== 'win32') await fs.chmod(installed, 0o755);
   }
+  for (const file of metadata) await fs.copyFile(path.join(staging, file), path.join(destination, file));
   console.log('Verified and installed the pinned FFmpeg and ffprobe for ' + target);
 } finally {
   await fs.rm(staging, { recursive: true, force: true });

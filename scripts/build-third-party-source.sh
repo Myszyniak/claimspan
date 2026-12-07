@@ -13,6 +13,7 @@ controlled="$stage/$bundle_name/claimspan-controlled-ffmpeg"
 chromium_ffmpeg="$stage/$bundle_name/electron-chromium-ffmpeg"
 font_sources="$stage/$bundle_name/fonts"
 mkdir -p "$controlled/sources" "$chromium_ffmpeg/chromium-ffmpeg-source" "$chromium_ffmpeg/electron-build" "$chromium_ffmpeg/chromium" "$font_sources/d-din" "$font_sources/jetbrains-mono" "$repo_root/release" "$download_root"
+CLAIMSPAN_FFMPEG_DOWNLOAD_ROOT="$download_root" bash "$repo_root/third_party/ffmpeg/build-linux-x64.sh" --download-only
 while read -r checksum name; do
   [[ -n "${name:-}" ]] || continue
   if [[ ! -f "$download_root/$name" ]]; then
@@ -26,6 +27,7 @@ done < "$repo_root/third_party/ffmpeg/checksums/SHA256SUMS"
 cp -R "$repo_root/third_party/ffmpeg/checksums" "$repo_root/third_party/ffmpeg/patches" "$controlled/"
 cp "$repo_root/third_party/ffmpeg/README.md" "$repo_root/third_party/ffmpeg/VERSION" \
   "$repo_root/third_party/ffmpeg/WINDOWS_SOURCE_INFO.json" \
+  "$repo_root/third_party/ffmpeg/build-linux-x64-container.sh" \
   "$repo_root/third_party/ffmpeg/build-linux-x64.sh" \
   "$repo_root/third_party/ffmpeg/build-windows-x64.sh" "$controlled/"
 mkdir -p "$controlled/binaries-provenance/linux-x64" "$controlled/binaries-provenance/win32-x64"

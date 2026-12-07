@@ -10,6 +10,8 @@ import { createRequire } from 'node:module';
 const execFile = promisify(execFileCallback);
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const packagedBinary = process.env.CLAIMSPAN_TEST_BINARY && path.resolve(process.env.CLAIMSPAN_TEST_BINARY);
+const packagedResources = packagedBinary && path.resolve(process.env.CLAIMSPAN_TEST_RESOURCES || path.join(path.dirname(packagedBinary), 'resources'));
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const runId = process.env.CLAIMSPAN_TARGET_RUN_ID || `${stamp}-${Math.random().toString(16).slice(2, 8)}`;
 const artifacts = path.join(root, 'artifacts', 'e2e', `final-targeted-${runId}`);
@@ -30,7 +32,7 @@ if (runtimeSeed) {
 }
 await fs.writeFile(path.join(workspace, '.claimspan-e2e-marker'), JSON.stringify({ runId, purpose: 'real transcription' }, null, 2));
 await execFile('python3', [path.join(root, 'scripts', 'synthesize-speech.py'), fixture, knownText]);
-const ffprobe = path.join(root, 'third_party', 'ffmpeg', 'linux-x64', 'ffprobe');
+const ffprobe = path.join(packagedResources || root, 'third_party', 'ffmpeg', 'linux-x64', 'ffprobe');
 const duration = Number((await execFile(ffprobe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nk=1:nw=1', fixture])).stdout.trim());
 assert.ok(duration >= 10 && duration <= 30, `speech fixture duration ${duration}s is outside 10-30s`);
 
@@ -58,7 +60,32 @@ class Page {
 
 async function targets() { return fetch(`http://127.0.0.1:${port}/json/list`).then((response) => response.json()); }
 async function findPage(expression, timeout = 30_000) { const started = Date.now(); while (Date.now() - started < timeout) { for (const target of await targets().catch(() => [])) { if (target.type !== 'page') continue; const page = await new Page(target).open(); if (await page.eval(expression).catch(() => false)) { pages.push(page); return page; } page.close(); } await wait(120); } throw new Error('Renderer page not found'); }
-async function start() { port = 9600 + Math.floor(Math.random() * 150); xvfb = await startXvfb(); electron = spawn(require('electron'), ['.', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`], { cwd: root, env: { ...process.env, DISPLAY: xvfb.display, CLAIMSPAN_E2E_DIALOGS: JSON.stringify(dialogPlan) }, stdio: ['ignore', 'pipe', 'pipe'] }); electron.stdout.on('data', (chunk) => logs.push(chunk.toString())); electron.stderr.on('data', (chunk) => logs.push(chunk.toString())); return findPage(`document.body.innerText.includes('Choose Research Workspace')||document.body.innerText.includes('Your research')`, 60_000); }
+async function start() {
+  port = 9600 + Math.floor(Math.random() * 150);
+  xvfb = await startXvfb();
+  const env = { ...process.env, DISPLAY: xvfb.display };
+  if (packagedBinary) {
+    delete env.CLAIMSPAN_E2E_DIALOGS;
+    env.XDG_CONFIG_HOME = path.join(profile, 'config');
+    env.XDG_CACHE_HOME = path.join(profile, 'cache');
+  } else env.CLAIMSPAN_E2E_DIALOGS = JSON.stringify(dialogPlan);
+  const args = [`--remote-debugging-port=${port}`, `--user-data-dir=${profile}`];
+  if (!packagedBinary) args.unshift('.');
+  electron = spawn(packagedBinary || require('electron'), args, {
+    cwd: packagedBinary ? workspace : root, env, stdio: ['ignore', 'pipe', 'pipe']
+  });
+  electron.stdout.on('data', (chunk) => logs.push(chunk.toString()));
+  electron.stderr.on('data', (chunk) => logs.push(chunk.toString()));
+  return findPage(`document.body.innerText.includes('Choose Research Workspace')||document.body.innerText.includes('Your research')`, 60_000);
+}
+async function selectNativeFile(title, file) {
+  const options = { env: { ...process.env, DISPLAY: xvfb.display }, timeout: 15_000 };
+  const { stdout } = await execFile('xdotool', ['search', '--sync', '--onlyvisible', '--name', '^' + title + '$'], options);
+  const window = stdout.trim().split('\n').at(-1);
+  await execFile('xdotool', ['windowfocus', window, 'key', '--clearmodifiers', 'ctrl+l'], options);
+  await execFile('xdotool', ['type', '--clearmodifiers', '--', file], options);
+  await execFile('xdotool', ['key', 'Return'], options);
+}
 async function stop() { for (const page of pages.splice(0)) page.close(); if (electron && !electron.killed) { electron.kill('SIGTERM'); await Promise.race([new Promise((resolve) => electron.once('exit', resolve)), wait(5_000)]); } await xvfb?.stop(); await wait(300); }
 async function treeSize(folder) { let bytes = 0; for (const entry of await fs.readdir(folder, { withFileTypes: true }).catch(() => [])) { if (entry.isSymbolicLink()) continue; const target = path.join(folder, entry.name); bytes += entry.isDirectory() ? await treeSize(target) : await fs.stat(target).then((stat) => stat.size).catch(() => 0); } return bytes; }
 async function processRows() { const { stdout } = await execFile('ps', ['-eo', 'pid=,ppid=,rss=,%cpu=,args=']); return stdout.trim().split('\n').map((line) => { const match = line.trim().match(/^(\d+)\s+(\d+)\s+(\d+)\s+([\d.]+)\s+(.*)$/); return match ? { pid: Number(match[1]), ppid: Number(match[2]), rssKb: Number(match[3]), cpu: Number(match[4]), command: match[5] } : null; }).filter(Boolean); }
@@ -77,15 +104,19 @@ function normalWords(value) { return value.toLowerCase().replace(/[^a-z0-9\s]/g,
 function editDistance(left, right) { const previous = Array.from({ length: right.length + 1 }, (_, index) => index); for (let i = 1; i <= left.length; i++) { let diagonal = previous[0]; previous[0] = i; for (let j = 1; j <= right.length; j++) { const above = previous[j]; previous[j] = Math.min(previous[j] + 1, previous[j - 1] + 1, diagonal + (left[i - 1] === right[j - 1] ? 0 : 1)); diagonal = above; } } return previous[right.length]; }
 function summarize(run, expected) { if (!run.transcript) return { result: 'FAIL', error: run.failure, elapsedMs: run.elapsedMs, messages: run.messages, samples: run.samples }; const words = run.transcript.words; const actualText = words.map((word) => word.text).join(' '); const expectedWords = normalWords(expected); const actualWords = normalWords(actualText); const timestampsValid = words.length > 0 && words.every((word, index) => Number.isFinite(word.start) && Number.isFinite(word.end) && word.start >= 0 && word.end >= word.start && (index === 0 || word.start >= words[index - 1].start)); const wer = editDistance(expectedWords, actualWords) / expectedWords.length; const inferencePids = new Set(run.samples.flatMap((sample) => sample.python.filter((item) => item.command.includes('/transcribe.py ')).map((item) => item.pid))); const inferenceRows = run.samples.map((sample) => sample.python.filter((item) => inferencePids.has(item.pid) || inferencePids.has(item.ppid))); const pythonPids = [...inferencePids]; const pythonGpu = run.samples.some((sample) => sample.gpu.apps.some((item) => pythonPids.some((pid) => item.startsWith(String(pid) + ',')))); return { result: timestampsValid && words.length > 0 && wer <= 0.65 ? 'PASS' : 'FAIL', elapsedMs: run.elapsedMs, text: actualText, words: words.length, timestampRange: [words[0]?.start, words.at(-1)?.end], timestampsValid, wordErrorRate: Number(wer.toFixed(3)), peakCpu: Math.max(0, ...inferenceRows.map((rows) => rows.reduce((total, item) => total + item.cpu, 0))), peakRamMiB: Math.max(0, ...inferenceRows.map((rows) => Number((rows.reduce((total, item) => total + item.rssKb, 0) / 1024).toFixed(1)))), peakGpu: Math.max(0, ...run.samples.map((sample) => Number(sample.gpu.utilization) || 0)), peakVramMiB: Math.max(0, ...run.samples.map((sample) => Number(sample.gpu.memoryMiB) || 0)), pythonGpu, pythonPids, commands: [...new Set(inferenceRows.flatMap((rows) => rows.map((item) => item.command)))], messages: run.messages, samples: run.samples };
 }
-async function createProject(home, name) { await home.text('New Project'); await home.fill('.modal input', name); await home.fill('.modal textarea', 'Disposable real transcription release check'); await home.text('Create Project', `document.querySelector('.modal')`); const page = await findPage(`document.querySelector('.project-shell')!==null`, 30_000); await page.text('Add Source Media'); await page.until(`document.querySelector('.modal')?.innerText.includes('How should this file be added?')`, 'media choice'); await page.text('Add Source Media', `document.querySelector('.modal')`); await page.until(`document.querySelector('.timeline-frame')!==null`, 'timeline', 60_000); return page; }
+async function createProject(home, name) { await home.text('New Project'); await home.fill('.modal input', name); await home.fill('.modal textarea', 'Disposable real transcription release check'); await home.text('Create Project', `document.querySelector('.modal')`); const page = await findPage(`document.querySelector('.project-shell')!==null`, 30_000); await page.text('Add Source Media'); if (packagedBinary) await selectNativeFile('Add Source Media', fixture); await page.until(`document.querySelector('.modal')?.innerText.includes('How should this file be added?')`, 'media choice'); await page.text('Add Source Media', `document.querySelector('.modal')`); await page.until(`document.querySelector('.timeline-frame')!==null`, 'timeline', 60_000); return page; }
 async function setTranscriptionSettings(page, model, device) { await page.settings(); await page.until(`document.querySelector('.settings-modal')!==null`, 'settings'); await page.selectLabel('Transcription model', model); await page.selectLabel('Transcription device', device); await page.text('Save settings', `document.querySelector('.settings-modal')`); await page.until(`document.querySelector('.status-line')?.innerText.includes('Settings saved')`, 'settings saved'); await page.text('Close', `document.querySelector('.settings-modal')`); }
 async function closeProject(page) { await page.click('.project-header .header-left .icon-button'); await wait(700); }
 
-const report = { runId, artifacts, workspace, profile, fixture: { path: fixture, duration, knownText }, setup: {}, runtime: {}, cpu: {}, cuda: {}, cleanup: {}, actions: 0 };
+const report = { runId, artifacts, workspace, profile, executable: packagedBinary || require('electron'), ffprobe, fixture: { path: fixture, duration, knownText }, setup: {}, runtime: {}, cpu: {}, cuda: {}, cleanup: {}, actions: 0 };
 let home;
 try {
   home = await start();
-  if (await home.eval(`document.body.innerText.includes('Choose Research Workspace')`)) { await home.text('Choose Folder'); await home.until(`document.body.innerText.includes('Your research')`, 'home'); }
+  if (await home.eval(`document.body.innerText.includes('Choose Research Workspace')`)) {
+    await home.text('Choose Folder');
+    if (packagedBinary) await selectNativeFile('Choose Research Workspace', workspace);
+    await home.until(`document.body.innerText.includes('Your research')`, 'home');
+  }
   await home.settings(); await home.until(`document.querySelector('.settings-modal')!==null`, 'settings'); await home.selectLabel('Transcription model', 'tiny.en'); await home.selectLabel('Transcription device', 'cpu');
   await home.until(`document.querySelector('.diagnostics')?.innerText.includes('Transcription runtime')`, 'diagnostics', 60_000);
   const runtimeSetupStarted = Date.now();

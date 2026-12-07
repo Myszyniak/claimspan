@@ -2,7 +2,7 @@ name: Source verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/linux-distro-support]
   pull_request:
     branches: [main]
 
@@ -29,3 +29,74 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        if: runner.os == 'Windows'
+      - name: Build Linux x64 packages
+        if: runner.os == 'Linux'
+        env:
+          CLAIMSPAN_LINUX_OUTPUT: ${{ github.workspace }}/release/ci-linux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils cpio rpm2cpio zstd
+          npm run dist
+      - name: Verify Linux artifacts on the minimum Ubuntu baseline
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          out="$PWD/release/ci-linux"
+          bash scripts/check-linux-artifacts.sh "$out"
+          mkdir "$out/checks"
+          cp scripts/check-linux-install.sh "$out/checks/"
+          cp third_party/ffmpeg/linux-x64/SHA256SUMS "$out/checks/media-sha256"
+          deb="$(find "$out" -maxdepth 1 -name '*.deb' -printf '%f')"
+          checksum="$(sha256sum "$out/$deb" | cut -d' ' -f1)"
+          docker run --rm \
+            -v "$out/$deb:/packages/$deb:ro" \
+            -v "$out/checks:/qa:ro" \
+            ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb \
+            bash /qa/check-linux-install.sh "/packages/$deb" "$checksum" minimal \
+            | tee "$out/jammy-install.log"
+      - name: Collect provenance, checksums and corresponding source
+        if: runner.os == 'Linux'
+        run: |
+          out="$PWD/release/ci-linux"
+          npm run third-party:source
+          cp release/claimspan-third-party-source-*.tar.xz "$out/"
+          cp LICENSE THIRD_PARTY_NOTICES.md "$out/"
+          (cd "$out" && sha256sum claimspan*.deb claimspan*.rpm claimspan*.pkg.tar.zst \
+            claimspan*.tar.gz claimspan*.tar.xz LICENSE THIRD_PARTY_NOTICES.md > SHA256SUMS)
+          {
+            printf '# Linux x64 package verification\n\nSource commit `%s`\n\n' "$GITHUB_SHA"
+            printf -- '- ABI limits and control-binary checksums passed for all four packages.\n'
+            printf -- '- The DEB installed and removed on Ubuntu 22.04 with recommended dependencies omitted.\n'
+            printf -- '- The installed FFmpeg encoded H.264/AAC on Ubuntu 22.04.\n'
+          } > "$out/VERIFICATION.md"
+          cat "$out/VERIFICATION.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Linux x64 native packages and verification
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: claimspan-linux-x64-native-packages
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            release/ci-linux/*.deb
+            release/ci-linux/*.rpm
+            release/ci-linux/*.pkg.tar.zst
+            release/ci-linux/claimspan-third-party-source-*.tar.xz
+            release/ci-linux/LICENSE
+            release/ci-linux/THIRD_PARTY_NOTICES.md
+            release/ci-linux/SHA256SUMS
+            release/ci-linux/VERIFICATION.md
+            release/ci-linux/*.abi.json
+            release/ci-linux/jammy-install.log
+      - name: Upload portable archive for CachyOS and Arch
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: claimspan-linux-x64-portable
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            release/ci-linux/*-linux-x64-portable.tar.gz
+            release/ci-linux/SHA256SUMS
+            release/ci-linux/VERIFICATION.md

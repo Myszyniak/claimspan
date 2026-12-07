@@ -5,12 +5,17 @@ workspace. Environments, downloaded models, and optional CUDA libraries are
 rebuildable resources: they are outside project archives and are never part of
 authoritative research data.
 
-On Linux x64, setup uses the host `python3` only to create an isolated virtual
-environment, then installs faster-whisper 1.2.1 inside it. No package is written
-to the system Python environment. Ubuntu systems may need the matching
-`python3-venv` package. CPU int8 is the baseline; when usable NVIDIA hardware is
-available, runtime-local CUDA libraries may be installed and Auto may select
-them. A CUDA failure leaves CPU transcription available.
+On Linux x64, setup prefers an isolated venv with system Python 3.10 through
+3.14. APT recommends `python3-venv`. Fedora with system Python 3.15 uses the
+RPM-managed `python3-onnxruntime` in an environment created with
+`/usr/bin/python3 -m venv --system-site-packages`. Setup verifies that the ONNX
+module belongs to the Fedora package.
+
+When a compatible system venv cannot be created, the bundled uv bootstrap
+installs pinned CPython 3.12.15 under the workspace runtime. Each Linux CPU
+configuration uses a version- and hash-locked set of wheels. Setup checks
+the new environment before making it active. CPU uses int8. Optional Linux
+CUDA setup uses a separate hash lock for cuBLAS, cuDNN and NVRTC.
 
 Windows x64 uses an app-managed CPython 3.12 runtime obtained through the
 bundled, checksum-verified uv bootstrap. Its Windows-specific wheel graph is

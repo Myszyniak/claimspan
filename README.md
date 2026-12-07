@@ -25,27 +25,22 @@ Download the `-setup.exe` installer and run it. A portable executable is also av
 
 Unsigned builds may trigger a Windows SmartScreen warning. Check the published SHA-256 checksum before running the file.
 
-### Ubuntu Linux (x64)
+### Linux x64 distro support builds
 
-The Linux builds are verified on Ubuntu 26.04 LTS. The bundled media tools require glibc 2.43 or later in both the `.deb` and the portable archive.
+Download a package and its SHA-256 manifest from the completed [Linux packaging run](https://github.com/Myszyniak/claimspan/actions/workflows/ci.yml?query=branch%3Afeat%2Flinux-distro-support). The run includes the Ubuntu 22.04 installation and media check and the ABI report for each package. The bundled media tools target glibc 2.35.
 
-Download the `.deb` package. Open a terminal in the download directory and run:
+| Package | Install from the download directory |
+| --- | --- |
+| DEB | `sudo apt install ./claimspan-0.6.31-1-amd64.deb` |
+| RPM on Fedora | `sudo dnf install ./claimspan-0.6.31-1.x86_64.rpm` |
+| RPM on openSUSE | `sudo zypper install ./claimspan-0.6.31-1.x86_64.rpm` |
+| pacman | `sudo pacman -U ./claimspan-0.6.31-1-x86_64.pkg.tar.zst` |
 
-```bash
-sudo apt install ./claimspan-VERSION-amd64.deb
-```
+Verify the SHA-256 of the local RPM before accepting Zypper's unsigned package prompt. The native packages add claimspan to the application menu.
 
-Replace `VERSION` with the downloaded version number. A portable `.tar.gz` archive is also available for builds that include one.
+For CachyOS, download **`claimspan-0.6.31-linux-x64-portable.tar.gz`** from the portable artifact. Extract it in your file manager, open the extracted folder and double-click **claimspan**. You can move the entire folder and start it the same way. Start the native package if the portable launcher reports a sandbox restriction.
 
-FFmpeg is bundled. You do not need to install Node.js or npm to run the application.
-
-Local transcription requires a separate runtime and model download. On Ubuntu, it also requires the system `python3-venv` package. If it is not already installed, run this once:
-
-```bash
-sudo apt install python3-venv
-```
-
-In claimspan, open **Settings** and select **Setup / update local transcription**. The first transcription downloads the selected model. CPU transcription works on both platforms. A supported NVIDIA GPU can accelerate transcription.
+Video import, proxy generation and clip export use the bundled FFmpeg and ffprobe. Local transcription setup is available under **Settings → Setup / update local transcription**. APT recommends `python3-venv` for the system Python path. Fedora's RPM installs `python3-onnxruntime` for system Python 3.15. If a compatible system venv is unavailable, setup downloads pinned CPython 3.12.15. The first transcription downloads the selected model. NVIDIA acceleration has a separate setup button.
 
 ## Documentation
 

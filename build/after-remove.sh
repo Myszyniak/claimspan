@@ -1,9 +1,15 @@
 #!/bin/bash
 
+if [ -x '/opt/${sanitizedProductName}/${executable}' ]; then
+    exit 0
+fi
+
 if type update-alternatives >/dev/null 2>&1; then
     update-alternatives --remove '${executable}' '/opt/${sanitizedProductName}/${executable}' || true
 else
-    rm -f '/usr/bin/${executable}'
+    if [ "$(readlink '/usr/bin/${executable}')" = '/opt/${sanitizedProductName}/${executable}' ]; then
+        rm -f '/usr/bin/${executable}'
+    fi
 fi
 
 if hash update-mime-database 2>/dev/null; then

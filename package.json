@@ -54,7 +54,7 @@
     "build:windows:ffmpeg": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows-ffmpeg.ps1",
     "compliance:notices": "node scripts/generate-third-party-notices.mjs",
     "third-party:source": "bash scripts/build-third-party-source.sh",
-    "dist": "npm run compliance:notices && npm run build && electron-builder --config build/electron-builder.cjs --linux deb tar.gz",
+    "dist": "node scripts/dist-linux.mjs",
     "dist:dir": "npm run compliance:notices && npm run build && electron-builder --config build/electron-builder.cjs --dir",
     "dist:windows": "node scripts/dist-windows.mjs",
     "dist:windows:vm": "node scripts/windows-vm-build.mjs"
@@ -146,7 +146,8 @@
     "linux": {
       "target": [
         "deb",
-        "tar.gz"
+        "rpm",
+        "pacman"
       ],
       "category": "Education",
       "maintainer": "Aliaksei Patapau",
@@ -167,7 +168,6 @@
       "afterInstall": "build/after-install.sh",
       "afterRemove": "build/after-remove.sh",
       "fpm": [
-        "--depends=libc6 (>= 2.43)",
         "--replaces=research-timeline",
         "--conflicts=research-timeline",
         "--provides=research-timeline"

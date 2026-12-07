@@ -14,7 +14,7 @@ jobs="${CLAIMSPAN_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf 
   exit 1
 }
 
-for tool in cc make pkg-config curl tar xz sha256sum; do
+for tool in curl sha256sum; do
   command -v "$tool" >/dev/null || { printf 'Missing build tool: %s\n' "$tool" >&2; exit 1; }
 done
 
@@ -37,6 +37,11 @@ download 'https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz' 'opus-1.6.
 download 'https://zlib.net/fossils/zlib-1.3.2.tar.gz' 'zlib-1.3.2.tar.gz' 'bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16'
 download 'https://www.nasm.us/pub/nasm/releasebuilds/3.02/nasm-3.02.tar.xz' 'nasm-3.02.tar.xz' '87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d'
 download 'https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2' 'x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2' '6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224'
+
+if [[ "${1:-}" == --download-only ]]; then exit 0; fi
+for tool in cc make pkg-config tar xz; do
+  command -v "$tool" >/dev/null || { printf 'Missing build tool: %s\n' "$tool" >&2; exit 1; }
+done
 
 rm -rf "$work_root/source" "$work_root/prefix" "$work_root/output" "$work_root/tools"
 mkdir -p "$work_root/source/libvpx-1.17.0" "$work_root/prefix" "$work_root/output" "$work_root/tools"

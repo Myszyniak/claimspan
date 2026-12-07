@@ -116,7 +116,8 @@ in this table are consolidated in
 
 ## Optional transcription runtime
 
-The Python virtual environment, faster-whisper 1.2.1, CTranslate2 4.8.4,
+The Python virtual environment, faster-whisper 1.2.1, CTranslate2
+(4.9.2 on Linux and 4.8.4 on Windows),
 architecture-specific binary wheels, optional official NVIDIA CUDA
 12/cuBLAS/cuDNN 9 support packages, speech models, and downloaded
 model/provider payloads are installed
@@ -126,9 +127,9 @@ in the claimspan application packages. Their own licenses apply when installed.
 ## Packaging scope
 
 The source 0.6.31 release configuration provides Linux x86-64
-Debian and tar.gz targets plus Windows 0.6.31
-x64 NSIS and portable targets. Windows packages
+DEB, RPM, pacman and portable tar.gz targets plus Windows
+0.6.31 x64 NSIS and portable targets. Both platforms
 include controlled native FFmpeg/ffprobe and uv executables plus CPU and
-optional-CUDA hash locks, but no Python, model, or NVIDIA payload.
+optional-CUDA hash locks. Python, model and NVIDIA payloads download separately.
 The managed Python environment, wheels, models, cache, project media, and
 AI-provider binaries remain post-install/rebuildable workspace data.

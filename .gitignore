@@ -21,6 +21,7 @@ third_party/ffmpeg/win32-x64/ffmpeg.exe
 third_party/ffmpeg/win32-x64/ffprobe.exe
 third_party/runtime/win32-x64/uv.exe
 third_party/runtime/win32-x64/uvx.exe
+third_party/runtime/linux-x64/
 
 # Local QA, stress-test and audit material is intentionally not published.
 /artifacts/

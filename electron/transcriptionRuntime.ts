@@ -7,6 +7,7 @@ import { safePath, identifier } from './validation';
 import { serial } from './ownership';
 import type { EventSink } from './media';
 import { findWindowsResource, windowsTarget, windowsManifest } from './windowsPlatform';
+import linuxManifest from '../src/shared/linuxTargets.json';
 
 export interface RuntimePaths { root: string; python: string; helper: string; models: string; environment: string }
 export interface RuntimeHealth {
@@ -44,11 +45,14 @@ export async function runtimeEnvironment(paths:RuntimePaths):Promise<NodeJS.Proc
     if(existing.length)env.PATH=[...existing,process.env.PATH??process.env.Path].filter(Boolean).join(path.delimiter);
     return env;
   }
+  env.PYTHONNOUSERSITE='1';
+  delete env.PYTHONPATH;
+  delete env.PYTHONHOME;
   const libRoot=path.join(paths.environment,'lib');
   const folders=await fs.readdir(libRoot).catch(()=>[] as string[]);
   const libs:string[]=[];
   for(const folder of folders.filter(x=>/^python\d+\.\d+$/.test(x))) {
-    for(const name of ['cublas','cudnn']) {
+    for(const name of ['cublas','cudnn','cuda_nvrtc']) {
       const lib=path.join(libRoot,folder,'site-packages','nvidia',name,'lib');
       if(await fs.stat(lib).then(x=>x.isDirectory()).catch(()=>false))libs.push(lib);
     }
@@ -56,7 +60,7 @@ export async function runtimeEnvironment(paths:RuntimePaths):Promise<NodeJS.Proc
   if(libs.length)env.LD_LIBRARY_PATH=[...libs,process.env.LD_LIBRARY_PATH].filter(Boolean).join(path.delimiter);
   return env;
 }
-const cpuProbe = "import json,sys,platform,av,numpy,ctranslate2,faster_whisper; from av.audio.resampler import AudioResampler; AudioResampler(format='s16',layout='mono',rate=16000); assert (3,10)<=sys.version_info[:2]<=(3,14), 'Supported Python versions: 3.10 through 3.14'; assert 'int8' in ctranslate2.get_supported_compute_types('cpu'); print(json.dumps({'cpu':True,'machine':platform.machine().lower(),'python':platform.python_version()}))";
+const cpuProbe = "import json,sys,platform,av,numpy,ctranslate2,faster_whisper,onnxruntime; from av.audio.resampler import AudioResampler; AudioResampler(format='s16',layout='mono',rate=16000); assert (3,10)<=sys.version_info[:2]<=(3,15 if sys.platform == 'linux' else 14), 'Unsupported Python version'; assert 'int8' in ctranslate2.get_supported_compute_types('cpu'); print(json.dumps({'cpu':True,'machine':platform.machine().lower(),'python':platform.python_version(),'onnx':onnxruntime.__version__,'onnxPath':onnxruntime.__file__}))";
 interface CudaHealthMarker { version?: number; runtimeVersion?: string; inferenceVerified?: boolean }
 function verifiedCuda(marker: CudaHealthMarker | null, environment: string): boolean {
   return marker?.version === 2 && marker.inferenceVerified === true && marker.runtimeVersion === path.basename(environment);
@@ -76,6 +80,59 @@ export function managedRuntimeEnvironment(paths:RuntimePaths,target:ManagedTarge
     UV_LINK_MODE:'copy'
   };
 }
+const wheelInstallOptions={timeoutMs:0,maxOutputBytes:32*1024*1024};
+
+async function installLinuxWheels(paths:RuntimePaths,lock:string,systemOnnx=false):Promise<void> {
+  const requirements=findWindowsResource(path.join('third_party','transcription',lock));
+  if(!requirements)throw new Error('The Linux package is missing '+lock+'.');
+  const env=await runtimeEnvironment(paths);
+  const args=['-I','-m','pip','--isolated','install','--disable-pip-version-check','--require-hashes','--only-binary=:all:','-r',requirements];
+  if(systemOnnx)args.push('--no-deps');
+  await runProcess(paths.python,args,{...wheelInstallOptions,env});
+  await runProcess(paths.python,['-I','-m','pip','check'],{timeoutMs:30_000,maxOutputBytes:16*1024,env});
+}
+
+async function setupLinuxCpu(paths:RuntimePaths,progress:(message:string)=>void):Promise<void> {
+  const env=await runtimeEnvironment(paths);
+  const fedora=/^ID="?fedora"?$/m.test(await fs.readFile('/etc/os-release','utf8').catch(()=> ''));
+  const systemPython=fedora?'/usr/bin/python3':'python3';
+  const options={timeoutMs:120_000,maxOutputBytes:1024*1024,env};
+  try {
+    const version=(await runProcess(systemPython,['-I','-c',"import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"],options)).stdout.trim();
+    const systemOnnx=version==='3.15'&&fedora;
+    if(systemOnnx) {
+      const onnx=(await runProcess(systemPython,['-I','-c',"import onnxruntime; assert onnxruntime.__version__.split('.')[0] == '1' and int(onnxruntime.__version__.split('.')[1]) >= 14; print(onnxruntime.__file__)"],options)).stdout.trim();
+      const owner=(await runProcess('/usr/bin/rpm',['-qf','--queryformat','%{NAME}',onnx],options)).stdout.trim();
+      if(owner!=='python3-onnxruntime')throw new Error('Fedora system ONNX Runtime is not supplied by python3-onnxruntime.');
+    } else if(!/^3\.1[0-4]$/.test(version)) {
+      throw new Error('The system Python has no compatible CPU wheel set.');
+    }
+    const args=['-I','-m','venv'];
+    if(systemOnnx)args.push('--system-site-packages');
+    await runProcess(systemPython,[...args,paths.environment],options);
+    progress(systemOnnx?'Installing CPU wheels with Fedora’s system ONNX Runtime':'Installing CPU wheels with system Python '+version);
+    await installLinuxWheels(paths,systemOnnx?'requirements-fedora-3.15.lock':'requirements-linux-'+version+'.lock',systemOnnx);
+    await runProcess(paths.python,['-I','-c',cpuProbe],options);
+    return;
+  } catch(error) {
+    const detail=error instanceof Error?error.message:String(error);
+    progress('System Python setup unavailable: '+detail.split('\n')[0]);
+    await fs.rm(paths.environment,{recursive:true,force:true});
+  }
+  const uv=findWindowsResource(path.join(linuxManifest.runtimeDirectory,'uv'));
+  if(process.arch!=='x64'||!uv)throw new Error('The Linux x86-64 package is missing its managed Python bootstrap.');
+  const version=linuxManifest.python.version;
+  progress('Downloading the pinned CPython '+version+' runtime');
+  const managed=managedRuntimeEnvironment(paths,{machine:'x86_64'},linuxManifest);
+  managed.PYTHONNOUSERSITE='1';
+  delete managed.PYTHONPATH;
+  delete managed.PYTHONHOME;
+  await runProcess(uv,['python','install',version,'--managed-python','--no-config'],{...wheelInstallOptions,env:managed});
+  const python=(await runProcess(uv,['python','find',version,'--managed-python','--no-config'],{...options,env:managed})).stdout.trim();
+  await runProcess(python,['-I','-m','venv',paths.environment],options);
+  await installLinuxWheels(paths,'requirements-linux-'+version.split('.').slice(0,2).join('.')+'.lock');
+}
+
 async function healthPaths(paths:RuntimePaths):Promise<RuntimeHealth> {
   if(process.platform!=='linux' && process.platform!=='win32')return {ready:false,cpu:false,cuda:false,paths,diagnostic:'This transcription backend is available only on Linux and Windows.'};
   try {
@@ -83,7 +140,7 @@ async function healthPaths(paths:RuntimePaths):Promise<RuntimeHealth> {
     // A newly installed Windows environment can spend extra time loading and scanning native wheels.
     const timeoutMs = process.platform === 'win32' ? 120_000 : 30_000;
     const probe=await runProcess(paths.python,['-c',cpuProbe],{timeoutMs,maxOutputBytes:64*1024,env});
-    const report=JSON.parse(probe.stdout) as {cpu:boolean;machine:string;python:string};
+    const report=JSON.parse(probe.stdout) as {cpu:boolean;machine:string;python:string;onnx:string;onnxPath:string};
     const target=windowsTarget();
     if(target && normalMachine(report.machine)!==normalMachine(target.machine))throw new Error('Managed Python architecture '+report.machine+' does not match '+target.machine+'; Rosetta runtimes are refused.');
     let cuda=false;
@@ -101,7 +158,7 @@ async function healthPaths(paths:RuntimePaths):Promise<RuntimeHealth> {
     } catch { /* An optional GPU failure never disables CPU transcription. */ }
     const diagnostic=process.platform==='win32'
       ? 'Native Windows '+report.machine+' Python '+report.python+' CPU int8 runtime ready.'+(cuda?' CUDA passed real inference health.':cudaComponents?' CUDA components are installed but real GPU inference is not qualified; CPU fallback is active.':' CUDA is unavailable or has not passed real inference; CPU fallback is active.')
-      : cuda?'CPU and CUDA imports healthy.':'CPU ready. CUDA is unavailable; select CPU or Auto.';
+      : 'Python '+report.python+' CPU int8 ready. ONNX Runtime '+report.onnx+' at '+report.onnxPath+'. '+(cuda?'CUDA imports healthy.':'CUDA is unavailable; select CPU or Auto.');
     return {ready:true,cpu:true,cuda,paths,diagnostic,backend:'faster-whisper-cpu',accelerated:cuda,architecture:report.machine,cudaComponents};
   } catch(error) {
     const detail=error instanceof Error?error.message:String(error);
@@ -128,14 +185,7 @@ export const transcriptionRuntime:TranscriptionRuntime = {
         await runProcess(uv,['python','install',windowsManifest.python.version,'--install-dir',env.UV_PYTHON_INSTALL_DIR!,'--managed-python','--no-config'],{timeoutMs:0,maxOutputBytes:16*1024*1024,env});
         await runProcess(uv,['venv',paths.environment,'--python',windowsManifest.python.version,'--managed-python','--no-project','--no-config'],{timeoutMs:120_000,maxOutputBytes:4*1024*1024,env});
         await runProcess(uv,['pip','install','--python',paths.python,'--requirements',requirements,'--require-hashes','--only-binary',':all:','--strict','--no-config'],{timeoutMs:0,maxOutputBytes:32*1024*1024,env});
-      } else {
-        await runProcess('python3',['-m','venv',paths.environment],{timeoutMs:120_000,maxOutputBytes:1024*1024});
-        await runProcess(paths.python,['-m','pip','install','--upgrade','pip','faster-whisper==1.2.1'],{timeoutMs:0,maxOutputBytes:16*1024*1024});
-        try {
-          await runProcess('nvidia-smi',['-L'],{timeoutMs:5000,maxOutputBytes:8192});
-          await runProcess(paths.python,['-m','pip','install','nvidia-cublas-cu12','nvidia-cudnn-cu12==9.*'],{timeoutMs:0,maxOutputBytes:16*1024*1024});
-        } catch { sink({id,type:'runtime',status:'progress',message:'CUDA setup unavailable; validating CPU transcription'}); }
-      }
+      } else await setupLinuxCpu(paths,message=>sink({id,type:'runtime',status:'progress',message}));
       const health=await healthPaths(paths);
       if(!health.ready)throw new Error(health.diagnostic);
       await atomicWrite(paths.helper,helper);
@@ -148,9 +198,8 @@ export const transcriptionRuntime:TranscriptionRuntime = {
     }
   }); },
   setupCuda(workspace,helper,sink) { return serial('runtime:'+path.resolve(workspace),async()=>{
-    if(process.platform!=='win32'||process.arch!=='x64')throw new Error('Optional CUDA acceleration is supported only on Windows x64.');
+    if(!['linux','win32'].includes(process.platform)||process.arch!=='x64')throw new Error('Optional CUDA acceleration requires Linux or Windows x64.');
     const id='cuda-'+randomUUID(),paths=await activePaths(workspace),target=windowsTarget();
-    if(!target)throw new Error('Unsupported Windows architecture: '+process.arch+'.');
     const cpu=await healthPaths(paths);
     if(!cpu.ready)throw new Error('Set up the CPU transcription runtime before optional CUDA acceleration. '+cpu.diagnostic);
     sink({id,type:'runtime',status:'started',message:'Checking for a usable NVIDIA CUDA device'});
@@ -160,11 +209,13 @@ export const transcriptionRuntime:TranscriptionRuntime = {
     try {
       const device=await runProcess('nvidia-smi',['-L'],{timeoutMs:10_000,maxOutputBytes:64*1024});
       if(!/GPU\s+\d+:/i.test(device.stdout))throw new Error('No usable NVIDIA CUDA device was reported.');
-      const uv=findWindowsResource(path.join(target.runtimeDirectory,'uv.exe'));
-      const requirements=findWindowsResource(target.cudaRequirements);
-      if(!uv||!requirements)throw new Error('The package is missing its controlled optional CUDA lock.');
       sink({id,type:'runtime',status:'progress',message:'Installing runtime-local CUDA 12, cuBLAS and cuDNN 9 components'});
-      await runProcess(uv,['pip','install','--python',paths.python,'--requirements',requirements,'--require-hashes','--only-binary',':all:','--strict','--no-config'],{timeoutMs:0,maxOutputBytes:32*1024*1024,env:managedRuntimeEnvironment(paths,target,windowsManifest)});
+      if(target) {
+        const uv=findWindowsResource(path.join(target.runtimeDirectory,'uv.exe'));
+        const requirements=findWindowsResource(target.cudaRequirements);
+        if(!uv||!requirements)throw new Error('The package is missing its controlled optional CUDA lock.');
+        await runProcess(uv,['pip','install','--python',paths.python,'--requirements',requirements,'--require-hashes','--only-binary',':all:','--strict','--no-config'],{...wheelInstallOptions,env:managedRuntimeEnvironment(paths,target,windowsManifest)});
+      } else await installLinuxWheels(paths,'requirements-linux-cuda.lock');
       const env=await runtimeEnvironment(paths);
       const availability=await runProcess(paths.python,['-c',"import ctranslate2; print('READY' if ctranslate2.get_cuda_device_count()>0 and 'float16' in ctranslate2.get_supported_compute_types('cuda') else 'UNAVAILABLE')"],{timeoutMs:30_000,maxOutputBytes:8192,env});
       if(availability.stdout.trim()!=='READY')throw new Error('CTranslate2 did not expose a compatible CUDA device.');
