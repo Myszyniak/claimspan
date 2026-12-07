@@ -27,7 +27,7 @@ Unsigned builds may trigger a Windows SmartScreen warning. Check the published S
 
 ### Linux x64 distro support builds
 
-Download a package and its SHA-256 manifest from the completed [Linux packaging run](https://github.com/Myszyniak/claimspan/actions/workflows/ci.yml?query=branch%3Amain). The run includes the Ubuntu 22.04 installation and media check and the ABI report for each package. The bundled media tools target glibc 2.35.
+Download a package and its Linux SHA-256 manifest from [GitHub Releases](https://github.com/Myszyniak/claimspan/releases/latest). The [Linux packaging run](https://github.com/Myszyniak/claimspan/actions/workflows/ci.yml?query=branch%3Amain) includes the Ubuntu 22.04 installation and media check and the ABI report for each package. The bundled media tools target glibc 2.35.
 
 | Package | Install from the download directory |
 | --- | --- |
@@ -40,7 +40,7 @@ Verify the SHA-256 of the local RPM before accepting Zypper's unsigned package p
 
 Native installation and loader checks passed on Ubuntu 22.04, 24.04 and 26.04, Debian 12 and 13, Fedora 45, openSUSE Tumbleweed and Leap 16.1, Arch Linux and CachyOS. These checks cover installation, bundled media tools and library resolution. The portable launcher reports missing libraries and names the native package to install.
 
-For CachyOS, download **`claimspan-0.6.31-linux-x64-portable.tar.gz`** from the portable artifact. Extract it in your file manager, open the extracted folder and double-click **claimspan**. You can move the entire folder and start it the same way. Start the native package if the portable launcher reports a sandbox restriction.
+For CachyOS, download **`claimspan-0.6.31-linux-x64-portable.tar.gz`** from the release assets. Extract it in your file manager, open the extracted folder and double-click **claimspan**. You can move the entire folder and start it the same way. Start the native package if the portable launcher reports a sandbox restriction.
 
 Video import, proxy generation and clip export use the bundled FFmpeg and ffprobe. Local transcription setup is available under **Settings → Setup / update local transcription**. APT recommends `python3-venv` for the system Python path. Fedora's RPM installs `python3-onnxruntime` for system Python 3.15. If a compatible system venv is unavailable, setup downloads pinned CPython 3.12.15. The first transcription downloads the selected model. NVIDIA acceleration has a separate setup button.
 
